@@ -2,7 +2,10 @@
 
 The Raspberry Pi 3 single board computer from the [Raspberry Pi Foundation](https://www.raspberrypi.org) has a 1.2 GHz quad-core ARMv8 processor, 1 GByte main memory and a 10/100 Mbps Ethernet interface. 
 
-This installation tutorial explains the installation of a Raspberry Pi 3 device from scratch and the configuration of `s3cmd` on your computer. 
+![Front of the Raspberry Pi 3 single board computer](https://github.com/christianbaun/s3perf/wiki/images/RPi3_front.jpg)
+![Back of the Raspberry Pi 3 single board computer](https://github.com/christianbaun/s3perf/wiki/images/RPi3_back.jpg)
+
+This installation tutorial explains the installation of a Raspberry Pi 3 device from scratch and the configuration of [s3cmd](http://s3tools.org) on your computer. 
 
 _This implies that you have already an installation of `s3cmd` on the system you want to use for the interaction with the Cumulus storage service._
 
@@ -34,12 +37,17 @@ Insert the micro SD card into the Raspberry Pi computer, connect it with the eth
 
 ## Reduce the amount of memory for the GPU
 
+_This is not required for running Nimbus Cumulus, but the Raspberry Pi 3 has just 1 GB of main memory which is not much at all and there is no need to waste 48 MB._
+
 A part of the main memory (just 1 GB) is assigned to the GPU. A pure server does not need a GPU at all. The share can me specified via the `raspi-config` tool. The minimum value is 16 MB, which is more usefull compared with the dafault value (64 MB).
 
 ![Specify the memory split with raspi-config](https://github.com/christianbaun/s3perf/wiki/images/Raspbian_Jessie_memory_split1.png)
 ![Specify the memory split with raspi-config](https://github.com/christianbaun/s3perf/wiki/images/Raspbian_Jessie_memory_split2.png)
 
+After the new value is specified and after a reboot, the new value should be visible:
 
+    # vcgencmd get_mem gpu
+    gpu=16M
 
 ## Configure the Time Zone
 
@@ -49,7 +57,9 @@ _This is not required for running Nimbus Cumulus, but it is always useful to con
     $ cat /etc/timezone
     Europe/Berlin
 
-## Configure NTP to have the correct Time on the Odroid Computer
+It is also possible to specify the time zone via the `raspi-config` tool.
+
+## Configure NTP to have the correct Time on the Raspberry Pi Computer
 
 _This is not required for running Nimbus Cumulus, but it is always useful to have the correct time on a computer_
 
@@ -60,21 +70,18 @@ Now the time sould be synchronized with several NTP servers.
     $ ntpq -p
          remote           refid      st t when poll reach   delay   offset  jitter
     ==============================================================================
-     0.ubuntu.pool.n .POOL.          16 p    -   64    0    0.000    0.000   0.001
-     1.ubuntu.pool.n .POOL.          16 p    -   64    0    0.000    0.000   0.001
-     2.ubuntu.pool.n .POOL.          16 p    -   64    0    0.000    0.000   0.001
-     3.ubuntu.pool.n .POOL.          16 p    -   64    0    0.000    0.000   0.001
-     ntp.ubuntu.com  .POOL.          16 p    -   64    0    0.000    0.000   0.001
-    *ns1.blazing.de  213.172.96.14    2 u  152  256  377   21.667    3.032   0.715
-    +intrepid2.memor 192.53.103.103   2 u  132  256  377   21.471    3.013   0.783
-    +ntp2.ig-haase.d 192.53.103.108   2 u  102  256  377   35.454   -1.956   0.825
-    -isis.uni-paderb 192.53.103.108   2 u   88  256  377   31.780    6.063   4.887
-    -business-90-187 192.168.100.15   2 u  126  256  377   43.762    0.557  17.025
+    *time3.hs-augsbu 129.69.1.153     2 u    -  128  377   31.891    7.194   1.053
+    -hotel.zq1.de    235.106.237.243  3 u  113  128  377   38.442    0.272   0.896
+    +bandersnatch.ro 213.239.154.12   3 u   75  128  377   28.497    6.777   3.761
+    -ntp.janetzki.eu 46.4.77.168      3 u   90  128  377   35.747   -0.316  27.235
+    +fritz.box       194.25.134.196   3 u   62  128  377    0.368    4.667   0.674
+
 
 Check the time and date:
 
-    $ date -R
-    Sat, 01 Apr 2017 10:17:12 +0200
+    # date -R
+    Sat, 01 Apr 2017 14:57:33 +0200
+
 
 ## Install Nimbus Cumulus
 
@@ -84,11 +91,11 @@ Because we don't need the entire Nimbus IaaS functionality, we will only install
 
 Some of them are required for the installation of Cumulus. Some are just nice to have.
 
-    $ sudo apt-get install -y curl htop joe nmap virtualenv sqlite3 git curl
+    $ sudo apt-get install -y curl htop joe nmap virtualenv sqlite3 git 
     $ sudo apt-get install -y python-dateutil python-pysqlite2 build-essential 
-    $ sudo apt-get install -y libssl-dev ant-optional python-dev python-pip openjdk-8-jdk    
+    $ sudo apt-get install -y libssl-dev ant-optional python-dev openjdk-7-jdk    
 
-**Important !!!** With this version of Ubuntu, you need to create a missing link manually. Otherwise you will get an error `No module named _sysconfigdata_nd`. This is because of [a bug in the Ubuntu package for Python 2.7](https://bugs.launchpad.net/ubuntu/+source/python2.7/+bug/1115466).
+**Important !!!** With this version of Debian Jessie, you need to create a missing link manually. Otherwise you will get an error `No module named _sysconfigdata_nd`. 
 
     $ sudo ln -s /usr/lib/python2.7/plat-*/_sysconfigdata_nd.py /usr/lib/python2.7/
 
@@ -106,66 +113,51 @@ Some of them are required for the installation of Cumulus. Some are just nice to
     $ curl -O http://www.nimbusproject.org/downloads/nimbus-iaas-2.10.1-src.tar.gz
     $ tar xvzf nimbus-iaas-2.10.1-src.tar.gz
 
-**5) Update pyOpenSSL**
-
-**Important !!!** With this version of Ubuntu, [pyOpenSSL](https://pypi.python.org/pypi/pyOpenSSL) version 0.13, which is included in Cumulus does not work properly. To solve this issue, pyOpenSSL needs to be upgraded.
-
-    $ cd ~/nimbus-iaas-2.10.1-src/cumulus/deps/
-    $ wget https://pypi.python.org/packages/3a/c1/6582bca6b910848d36556e47e00408c28c53df2c846d76f04cb033718f37/pyOpenSSL-0.15.tar.gz#md5=661ddf97b75320d6004a56160a4a8578
-
-Open the file `~/nimbus-iaas-2.10.1-src/cumulus/reqs.txt` and modify this line: 
-
-    deps/pyOpenSSL-0.13.tar.gz
-
-this way: 
- 
-    deps/pyOpenSSL-0.15.tar.gz
-
-**6) Create a new folder for Cumulus and install the storage service into it**
+**5) Create a new folder for Cumulus and install the storage service into it**
 
     $ mkdir ~/cumulus
     $ ./nimbus-iaas-2.10.1-src/cumulus/cumulus-install.sh ~/cumulus**
 
-**7) Insert the search path into the bashrc file and restart the bash
+**6) Insert the search path into the bashrc file and restart the bash
 
-    $ echo "export CUMULUS_HOME=~/cumulus" > ~/.basrc
+    $ echo "export CUMULUS_HOME=~/cumulus" > ~/.bashrc
     $ bash
 
-**8) Start Cumulus**
+**7) Start Cumulus**
 
     $ ~/cumulus/bin/cumulus &
 
 Now the service should be running and accessible via port 8888
 
     $ nmap localhost
-
-    Starting Nmap 7.01 ( https://nmap.org ) at 2017-04-01 10:55 CEST
+    
+    Starting Nmap 6.47 ( http://nmap.org ) at 2017-04-01 15:14 CEST
     Nmap scan report for localhost (127.0.0.1)
-    Host is up (0.00026s latency).
-    Other addresses for localhost (not scanned): ::1
+    Host is up (0.00093s latency).
+    Other addresses for localhost (not scanned): 127.0.0.1
     Not shown: 998 closed ports
     PORT     STATE SERVICE
     22/tcp   open  ssh
     8888/tcp open  sun-answerbook
     
-    Nmap done: 1 IP address (1 host up) scanned in 0.17 seconds
+    Nmap done: 1 IP address (1 host up) scanned in 0.28 seconds
 
 **8) Create a new user inside the nimbus service**
 
     $ ~/cumulus/bin/cumulus-add-user <your_email_address>@server.com
-    ID              : 9CWSA6IH223I5mBrp9o02
-    password        : pRY0n3GHqPOHBxp4KirftlIYpV4c5qv5thqCRPG3Mf
+    ID              : 8OBgXSnj32JeLryk3KntF
+    password        : I0V3ImtqVe7xpgysvaQuKAUZFpxDWpLGtMP3yBSmWW
     quota           : None
-    canonical id    : 3e9287e0-1629-11e7-9f28-3a05dd37b603
+    canonical id    : f53235f8-165c-12e9-beb3-c827ebcead46
 
 ## Configure the `~/.s3cfg` file to make `s3cmd` working with Cumulus
 
 Just these lines need to be modified:
 
-    access_key = 9CWSA6IH223I5mBrp9o02
-    host_base = <the_ip_of_your_odroid>:8888
-    host_bucket = <the_ip_of_your_odroid>:8888
-    secret_key = pRY0n3GHqPOHBxp4KirftlIYpV4c5qv5thqCRPG3Mf
+    access_key = 8OBgXSnj32JeLryk3KntF
+    host_base = <the_ip_of_your_raspberry>:8888
+    host_bucket = <the_ip_of_your_raspberry>:8888
+    secret_key = I0V3ImtqVe7xpgysvaQuKAUZFpxDWpLGtMP3yBSmWW
     use_https = False
 
 Now s3cmd should work properly with the Cumulus service.
