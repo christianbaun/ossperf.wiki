@@ -1,4 +1,4 @@
-# Nimbus Cumulus on Odroid U3 with Ubuntu 16.04 LTS
+# Nimbus Cumulus on an Odroid U3 with Ubuntu 16.04 LTS
 
 The ODROID U3 single board computer from [Hardkernel](http://www.hardkernel.com) has a 1.7 GHz Quad-Core processor and 2 GByte main memory, a 10/100 Mbps Ethernet interface. 
 
