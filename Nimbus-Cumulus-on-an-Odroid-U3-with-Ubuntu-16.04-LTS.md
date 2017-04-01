@@ -1,6 +1,6 @@
 # Nimbus Cumulus on an Odroid U3 with Ubuntu 16.04 LTS
 
-The ODROID U3 single board computer from [Hardkernel](http://www.hardkernel.com) has a 1.7 GHz Quad-Core processor, 2 GByte main memory and a 10/100 Mbps Ethernet interface. 
+The ODROID U3 single board computer from [Hardkernel](http://www.hardkernel.com) has a 1.7 GHz quad-core processor, 2 GByte main memory and a 10/100 Mbps Ethernet interface. 
 
 ![Front of the Odroid U3 single board computer](https://github.com/christianbaun/s3perf/wiki/images/Odroid_front.jpg)
 ![Back of the Odroid U3 single board computer](https://github.com/christianbaun/s3perf/wiki/images/Odroid_back.jpg)
@@ -18,7 +18,7 @@ _This implies that you have already an installation of `s3cmd` on the system you
 
 Check which one is the correct device! If you use an internal card reader, it is often `/dev/mmcblk0`.
 
-    # dd bs=4M if=ubuntu-16.04-mate-odroid-u2u3-20160920.img of=/dev/sdb && sync
+    # dd bs=1M if=ubuntu-16.04-mate-odroid-u2u3-20160920.img of=/dev/sdb && sync
 
 Default login of this image is `odroid/odroid` and `root/odroid`.
 
