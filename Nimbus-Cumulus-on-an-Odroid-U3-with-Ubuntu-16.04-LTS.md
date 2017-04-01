@@ -69,7 +69,7 @@ Because we don't need the entire Nimbus IaaS functionality, we will only install
 
 Some of them are required for the installation of Cumulus. Some are just nice to have.
 
-    $ sudo apt-get install -y curl htop joe nmap virtualenv sqlite3 git curl
+    $ sudo apt-get install -y curl htop joe nmap virtualenv sqlite3 git
     $ sudo apt-get install -y python-dateutil python-pysqlite2 build-essential 
     $ sudo apt-get install -y libssl-dev ant-optional python-dev python-pip openjdk-8-jdk    
 
