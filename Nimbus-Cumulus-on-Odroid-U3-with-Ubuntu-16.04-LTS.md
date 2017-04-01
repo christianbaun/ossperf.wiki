@@ -57,7 +57,7 @@ Check the time and date:
 
 Because we don't need the entire Nimbus IaaS functionality, we will only install, configure and start the Cumulus storage service
 
-1.  **Install some packages**
+**1) Install some packages**
 
 Some of them are required for the installation of cumulus. Some are just nice to have.
 
@@ -69,20 +69,68 @@ Some of them are required for the installation of cumulus. Some are just nice to
 
     $ sudo ln -s /usr/lib/python2.7/plat-*/_sysconfigdata_nd.py /usr/lib/python2.7/
 
-2.  **Create a user nimbus**
+**2) Create a user nimbus**
 
     $ sudo adduser nimbus
 
-3.  **Become user nimbus and jump the its home directory**
+**3) Become user nimbus and jump the its home directory**
 
     $ su nimbus
-    $ cd
+    $ cd ~
 
-4.  **Fetch the nimbus source code and decompress it**
+**4) Fetch the nimbus source code and decompress it**
 
     $ curl -O http://www.nimbusproject.org/downloads/nimbus-iaas-2.10.1-src.tar.gz
     $ tar xvzf nimbus-iaas-2.10.1-src.tar.gz
 
-5.  **Create a new folder for cumulus and install the storage service into it**
+**5) Update pyOpenSSL**
+
+**Important !!!** With this version of Ubuntu, pyOpenSSL 0.13, which is included in Cumulus does not work properly. To solve this issue, pyOpenSSL needs to be upgraded.
+
+    $ cd ~/nimbus-iaas-2.10.1-src/cumulus/deps/
+    $ wget https://pypi.python.org/packages/3a/c1/6582bca6b910848d36556e47e00408c28c53df2c846d76f04cb033718f37/pyOpenSSL-0.15.tar.gz#md5=661ddf97b75320d6004a56160a4a8578
+
+Open the file `~/nimbus-iaas-2.10.1-src/cumulus/reqs.txt` and modify this line: 
+
+    deps/pyOpenSSL-0.13.tar.gz
+
+this way: 
+ 
+    deps/pyOpenSSL-0.15.tar.gz
+
+**6) Create a new folder for cumulus and install the storage service into it**
 
     $ mkdir ~/cumulus
+    $ ./nimbus-iaas-2.10.1-src/cumulus/cumulus-install.sh ~/cumulus**
+
+**7) Insert the search path into the bashrc file and restart the bash
+
+    $ echo "export CUMULUS_HOME=~/cumulus" > ~/.basrc
+    $ bash
+
+**8) Start cumulus**
+
+    $ ~/cumulus/bin/cumulus &
+
+Now the service should be running and accessible via port 8888
+
+    $ nmap localhost
+
+    Starting Nmap 7.01 ( https://nmap.org ) at 2017-04-01 10:55 CEST
+    Nmap scan report for localhost (127.0.0.1)
+    Host is up (0.00026s latency).
+    Other addresses for localhost (not scanned): ::1
+    Not shown: 998 closed ports
+    PORT     STATE SERVICE
+    22/tcp   open  ssh
+    8888/tcp open  sun-answerbook
+    
+    Nmap done: 1 IP address (1 host up) scanned in 0.17 seconds
+
+**8) Create a new user inside the nimbus service**
+
+    $ ~/cumulus/bin/cumulus-add-user your_email_address@server.com
+    ID              : 9CWSA6IH223I5mBrp9o02
+    password        : pRY0n3GHqPOHBxp4KirftlIYpV4c5qv5thqCRPG3Mf
+    quota           : None
+    canonical id    : 3e9287e0-1629-11e7-9f28-3a05dd37b603
