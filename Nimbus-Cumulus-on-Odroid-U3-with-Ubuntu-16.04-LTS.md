@@ -1,6 +1,6 @@
 # Nimbus Cumulus on Odroid U3 with Ubuntu 16.04 LTS
 
-This installation tutorial explains the installation of the Odroid device and the configuration of s3cmd on your computer. 
+This installation tutorial explains the installation of the Odroid device and the configuration of `s3cmd` on your computer. This implies that you have already an installation of `s3cmd` on the system you want to use for the interaction with the Cumulus storage service.
 
 ## Fetch and decompress the operating system image
 
@@ -60,7 +60,7 @@ Because we don't need the entire Nimbus IaaS functionality, we will only install
 
 **1) Install some packages**
 
-Some of them are required for the installation of cumulus. Some are just nice to have.
+Some of them are required for the installation of Cumulus. Some are just nice to have.
 
     $ sudo apt-get install -y curl htop joe nmap virtualenv sqlite3 git curl
     $ sudo apt-get install -y python-dateutil python-pysqlite2 build-essential 
@@ -99,7 +99,7 @@ this way:
  
     deps/pyOpenSSL-0.15.tar.gz
 
-**6) Create a new folder for cumulus and install the storage service into it**
+**6) Create a new folder for Cumulus and install the storage service into it**
 
     $ mkdir ~/cumulus
     $ ./nimbus-iaas-2.10.1-src/cumulus/cumulus-install.sh ~/cumulus**
@@ -109,7 +109,7 @@ this way:
     $ echo "export CUMULUS_HOME=~/cumulus" > ~/.basrc
     $ bash
 
-**8) Start cumulus**
+**8) Start Cumulus**
 
     $ ~/cumulus/bin/cumulus &
 
