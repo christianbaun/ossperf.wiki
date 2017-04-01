@@ -1,14 +1,16 @@
-## Fetch the Ubuntu image (16.04 LTS)
-`$ wget http://odroid.in/ubuntu_16.04lts/ubuntu-16.04-mate-odroid-u2u3-20160920.img.xz`
+## Fetch the operating system image
+
+    $ wget http://odroid.in/ubuntu_16.04lts/ubuntu-16.04-mate-odroid-u2u3-20160920.img.xz
 
 ## Decompress the Image
-`$ xz -d ubuntu-16.04-mate-odroid-u2u3-20160920.img.xz `
+
+    $ xz -d ubuntu-16.04-mate-odroid-u2u3-20160920.img.xz
 
 ## Write the image on a local micro SD card
 
 Check which one is the correct device! If you use an internal card reader, it is often `/dev/mmcblk0`.
 
-`# dd bs=4M if=ubuntu-16.04-mate-odroid-u2u3-20160920.img of=/dev/sdb && sync`
+    # dd bs=4M if=ubuntu-16.04-mate-odroid-u2u3-20160920.img of=/dev/sdb && sync
 
 Default login of this image is `odroid/odroid` and `root/odroid`.
 
@@ -55,10 +57,32 @@ Check the time and date:
 
 Because we don't need the entire Nimbus IaaS functionality, we will only install, configure and start the Cumulus storage service
 
-### Install some packages
+1.  **Install some packages**
 
 Some of them are required for the installation of cumulus. Some are just nice to have.
 
     $ sudo apt-get install -y curl htop joe nmap virtualenv sqlite3 git curl
     $ sudo apt-get install -y python-dateutil python-pysqlite2 build-essential 
     $ sudo apt-get install -y libssl-dev ant-optional python-dev python-pip openjdk-8-jdk    
+
+**Important !!!** With this version of Ubuntu, you need to create a missing link manually. Otherwise you will get an error `No module named _sysconfigdata_nd`. This is because of [a bug in the Ubuntu package for Python 2.7](https://bugs.launchpad.net/ubuntu/+source/python2.7/+bug/1115466).
+
+    $ sudo ln -s /usr/lib/python2.7/plat-*/_sysconfigdata_nd.py /usr/lib/python2.7/
+
+2.  **Create a user nimbus**
+
+    $ sudo adduser nimbus
+
+3.  **Become user nimbus and jump the its home directory**
+
+    $ su nimbus
+    $ cd
+
+4.  **Fetch the nimbus source code and decompress it**
+
+    $ curl -O http://www.nimbusproject.org/downloads/nimbus-iaas-2.10.1-src.tar.gz
+    $ tar xvzf nimbus-iaas-2.10.1-src.tar.gz
+
+5.  **Create a new folder for cumulus and install the storage service into it**
+
+    $ mkdir ~/cumulus
