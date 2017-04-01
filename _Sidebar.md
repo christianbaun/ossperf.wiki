@@ -2,5 +2,5 @@
 
 ## Deploy Storage Services
 * **Nimbus Cumulus** on...
-  * [[Odroid U3 with Ubuntu 16.04|Nimbus-Cumulus-on-an-Odroid-U3-with-Ubuntu-16.04-LTS.md]]
-  * [[Raspberry Pi 3 with Raspbian Jessie|Nimbus-Cumulus-on-a-Raspberry-Pi-3-with-Raspbian-(Debian-Jessie-8.0).md]]
+  * [[Odroid U3 with Ubuntu 16.04|Nimbus-Cumulus-on-an-Odroid-U3-with-Ubuntu-16.04-LTS]]
+  * [[Raspberry Pi 3 with Raspbian Jessie|Nimbus-Cumulus-on-a-Raspberry-Pi-3-with-Raspbian-(Debian-Jessie-8.0)]]
