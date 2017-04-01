@@ -1,9 +1,10 @@
-## Fetch the operating system image
+# Nimbus Cumulus on Odroid U3 with Ubuntu 16.04 LTS
+
+This installation tutorial explains the installation of the Odroid device and the configuration of s3cmd on your computer. 
+
+## Fetch and decompress the operating system image
 
     $ wget http://odroid.in/ubuntu_16.04lts/ubuntu-16.04-mate-odroid-u2u3-20160920.img.xz
-
-## Decompress the Image
-
     $ xz -d ubuntu-16.04-mate-odroid-u2u3-20160920.img.xz
 
 ## Write the image on a local micro SD card
@@ -129,8 +130,31 @@ Now the service should be running and accessible via port 8888
 
 **8) Create a new user inside the nimbus service**
 
-    $ ~/cumulus/bin/cumulus-add-user your_email_address@server.com
+    $ ~/cumulus/bin/cumulus-add-user <your_email_address>@server.com
     ID              : 9CWSA6IH223I5mBrp9o02
     password        : pRY0n3GHqPOHBxp4KirftlIYpV4c5qv5thqCRPG3Mf
     quota           : None
     canonical id    : 3e9287e0-1629-11e7-9f28-3a05dd37b603
+
+## Configure the `~/.s3cfg` file to make `s3cmd` working with Cumulus
+
+Just these lines need to be modified:
+
+    access_key = 9CWSA6IH223I5mBrp9o02
+    host_base = <the_ip_of_your_odroid>:8888
+    host_bucket = <the_ip_of_your_odroid>:8888
+    secret_key = pRY0n3GHqPOHBxp4KirftlIYpV4c5qv5thqCRPG3Mf
+    use_https = False
+
+Now s3cmd should work properly with your Cumulus service.
+
+    $ s3cmd mb s3://TESTBUCKET
+    Bucket 's3://TESTBUCKET/' created
+    $ s3cmd ls
+    2017-04-01 11:09  s3://TESTBUCKET
+
+**Important !!!** When using `s3cmd` together with Cumulus, all buckets have to start with a capital letter. Otherwise you will just get this error message:
+
+    $ s3cmd mb s3://testbucket
+    WARNING: Retrying failed request: /?location (500 (InternalError): We encountered an internal error. Please try again.)
+    WARNING: Waiting 3 sec...
