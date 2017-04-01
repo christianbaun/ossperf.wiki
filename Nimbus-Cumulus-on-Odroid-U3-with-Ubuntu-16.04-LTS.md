@@ -1,6 +1,13 @@
 # Nimbus Cumulus on Odroid U3 with Ubuntu 16.04 LTS
 
-This installation tutorial explains the installation of the Odroid device and the configuration of `s3cmd` on your computer. This implies that you have already an installation of `s3cmd` on the system you want to use for the interaction with the Cumulus storage service.
+The ODROID U3 single board computer from [Hardkernel](http://www.hardkernel.com) has a 1.7 GHz Quad-Core processor and 2 GByte main memory, a 10/100 Mbps Ethernet interface. 
+
+![Front of the Odroid U3 single board computer](https://github.com/christianbaun/s3perf/wiki/images/Odroid_front.jpg)
+![Back of the Odroid U3 single board computer](https://github.com/christianbaun/s3perf/wiki/images/Odroid_back.jpg)
+
+This installation tutorial explains the installation of an Odroid device from scratch and the configuration of `s3cmd` on your computer. 
+
+_This implies that you have already an installation of `s3cmd` on the system you want to use for the interaction with the Cumulus storage service._
 
 ## Fetch and decompress the operating system image
 
