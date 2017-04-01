@@ -5,7 +5,7 @@ The ODROID U3 single board computer from [Hardkernel](http://www.hardkernel.com)
 ![Front of the Odroid U3 single board computer](https://github.com/christianbaun/s3perf/wiki/images/Odroid_front.jpg)
 ![Back of the Odroid U3 single board computer](https://github.com/christianbaun/s3perf/wiki/images/Odroid_back.jpg)
 
-This installation tutorial explains the installation of an Odroid device from scratch and the configuration of `s3cmd` on your computer. 
+This installation tutorial explains the installation of an Odroid device from scratch and the configuration of [s3cmd](http://s3tools.org) on your computer. 
 
 _This implies that you have already an installation of `s3cmd` on the system you want to use for the interaction with the Cumulus storage service._
 
