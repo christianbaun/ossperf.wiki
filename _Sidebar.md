@@ -6,6 +6,6 @@
   * [[Raspberry Pi 3 with Raspbian Jessie|Nimbus-Cumulus-on-a-Raspberry-Pi-3-with-Raspbian-(Debian-Jessie-8.0)]]
 
 ## Performance
-* **Measurements with s3perf...
-  * [[and AWS S3|Performance-Measurements-with-AWS-S3]]
-  * [[and Google CS|Performance-Measurements-with-Google-CS]]
+* **Measurements with s3perf** and...
+  * [[Amazon AWS S3|Performance-Measurements-with-AWS-S3]]
+  * [[Google CS|Performance-Measurements-with-Google-CS]]
