@@ -111,9 +111,9 @@ this way:
     $ mkdir ~/cumulus
     $ ./nimbus-iaas-2.10.1-src/cumulus/cumulus-install.sh ~/cumulus**
 
-**7) Insert the search path into the bashrc file and restart the bash
+**7) Insert the search path into the `bashrc` file and restart the bash
 
-    $ echo "export CUMULUS_HOME=~/cumulus" > ~/.basrc
+    $ echo "export CUMULUS_HOME=~/cumulus" > ~/.bashrc
     $ bash
 
 **8) Start Cumulus**
