@@ -5,7 +5,7 @@ The ODROID U3 single board computer from [Hardkernel](http://www.hardkernel.com)
 ![Front of the Odroid U3 single board computer](https://github.com/christianbaun/s3perf/wiki/images/Odroid_front.jpg)
 ![Back of the Odroid U3 single board computer](https://github.com/christianbaun/s3perf/wiki/images/Odroid_back.jpg)
 
-This installation tutorial explains the installation of an Odroid device from scratch and the configuration of `s3cmd` on your computer. 
+This installation tutorial explains the installation of an Odroid device from scratch and the configuration of [s3cmd](http://s3tools.org) on your computer. 
 
 _This implies that you have already an installation of `s3cmd` on the system you want to use for the interaction with the Cumulus storage service._
 
@@ -69,7 +69,7 @@ Because we don't need the entire Nimbus IaaS functionality, we will only install
 
 Some of them are required for the installation of Cumulus. Some are just nice to have.
 
-    $ sudo apt-get install -y curl htop joe nmap virtualenv sqlite3 git curl
+    $ sudo apt-get install -y curl htop joe nmap virtualenv sqlite3 git
     $ sudo apt-get install -y python-dateutil python-pysqlite2 build-essential 
     $ sudo apt-get install -y libssl-dev ant-optional python-dev python-pip openjdk-8-jdk    
 
@@ -111,9 +111,9 @@ this way:
     $ mkdir ~/cumulus
     $ ./nimbus-iaas-2.10.1-src/cumulus/cumulus-install.sh ~/cumulus**
 
-**7) Insert the search path into the bashrc file and restart the bash
+**7) Insert the search path into the `bashrc` file and restart the bash
 
-    $ echo "export CUMULUS_HOME=~/cumulus" > ~/.basrc
+    $ echo "export CUMULUS_HOME=~/cumulus" > ~/.bashrc
     $ bash
 
 **8) Start Cumulus**

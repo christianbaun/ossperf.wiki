@@ -8,20 +8,38 @@ _This implies that you have already an installation of `s3cmd` on the system you
 
 ## Fetch and decompress the operating system image
 
-    $ wget http://odroid.in/ubuntu_16.04lts/ubuntu-16.04-mate-odroid-u2u3-20160920.img.xz
-    $ xz -d ubuntu-16.04-mate-odroid-u2u3-20160920.img.xz
+    $ wget https://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2017-03-03/2017-03-02-raspbian-jessie-lite.zip
+    $ unzip 2017-03-02-raspbian-jessie-lite.zip 
 
 ## Write the image on a local micro SD card
 
 Check which one is the correct device! If you use an internal card reader, it is often `/dev/mmcblk0`.
 
-    # dd bs=4M if=ubuntu-16.04-mate-odroid-u2u3-20160920.img of=/dev/sdb && sync
+    # dd bs=1M if=2017-03-02-raspbian-jessie-lite.img of=/dev/sdb && sync
 
-Default login of this image is `odroid/odroid` and `root/odroid`.
+Default login of this image is `pi/raspberry`. To become user root, execute `sudo su`.
 
-## Start the Odroid Computer
+Older Raspian versions started the SSH server by default. Because of security reasons (as explained [here](https://www.raspberrypi.org/blog/a-security-update-for-raspbian-pixel/)), all Raspian versions since version 2016-11-25 (see the [release notes](http://downloads.raspberrypi.org/raspbian/release_notes.txt)) have the SSH server disabled by default. To get the SSH server automativally activated during boot time, create a file `ssh` with any content (or just an empty file) inside the boot partition (it is the first partition) of the micro SD card.
 
-Insert the micro SD card into the Odroid computer, connect it with the ethernet cable and the micro USB cable for power suppy and switch on the power supply. The operating system will try to fetch network configuration by using DHCP on the Ethernet interface per default. You can now log in via SSH. A SSH server is running on the Odroid per default and the SSH port 22 is also open per default.
+## Start the Raspberry Pi Computer
+
+Insert the micro SD card into the Raspberry Pi computer, connect it with the ethernet cable and the micro USB cable for power suppy and switch on the power supply. The operating system will try to fetch network configuration by using DHCP on the Ethernet interface per default. If you activated the SSH server, you can now log in via SSH.
+
+## Expand the File System to make use of the entire Capacity of the micro SD Card
+
+    $ sudo raspi-config
+
+![Expand the file system with raspi-config](https://github.com/christianbaun/s3perf/wiki/images/Raspbian_Jessie_expand_FS1.png)
+![Expand the file system with raspi-config](https://github.com/christianbaun/s3perf/wiki/images/Raspbian_Jessie_expand_FS2.png)
+
+## Reduce the amount of memory for the GPU
+
+A part of the main memory (just 1 GB) is assigned to the GPU. A pure server does not need a GPU at all. The share can me specified via the `raspi-config` tool. The minimum value is 16 MB, which is more usefull compared with the dafault value (64 MB).
+
+![Specify the memory split with raspi-config](https://github.com/christianbaun/s3perf/wiki/images/Raspbian_Jessie_memory_split1.png)
+![Specify the memory split with raspi-config](https://github.com/christianbaun/s3perf/wiki/images/Raspbian_Jessie_memory_split2.png)
+
+
 
 ## Configure the Time Zone
 
