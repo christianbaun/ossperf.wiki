@@ -165,3 +165,17 @@ Now s3cmd should work properly with the Cumulus service.
     $ s3cmd mb s3://testbucket
     WARNING: Retrying failed request: /?location (500 (InternalError): We encountered an internal error. Please try again.)
     WARNING: Waiting 3 sec...
+
+## Some important Stuff
+
+The config file of Cumulus is here:
+
+    ~/cumulus/etc/cumulus.ini
+
+Inside this file, it is among others specified...
+* the port number of cumulus (`8888`)
+* the local folder, which is used to store the buckets and objects  (`/home/nimbus/cumulus/posixdata`)
+* the hostname
+* the logfile (`/home/nimbus/cumulus/log/cumulus.log`)
+* the installation directory (`/home/nimbus/cumulus`)
+* if HTTPS shall be used
