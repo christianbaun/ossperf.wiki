@@ -93,7 +93,7 @@ Some of them are required for the installation of Cumulus. Some are just nice to
 
 **5) Update pyOpenSSL**
 
-**Important !!!** With this version of Ubuntu, pyOpenSSL 0.13, which is included in Cumulus does not work properly. To solve this issue, pyOpenSSL needs to be upgraded.
+**Important !!!** With this version of Ubuntu, [pyOpenSSL](https://pypi.python.org/pypi/pyOpenSSL) version 0.13, which is included in Cumulus does not work properly. To solve this issue, pyOpenSSL needs to be upgraded.
 
     $ cd ~/nimbus-iaas-2.10.1-src/cumulus/deps/
     $ wget https://pypi.python.org/packages/3a/c1/6582bca6b910848d36556e47e00408c28c53df2c846d76f04cb033718f37/pyOpenSSL-0.15.tar.gz#md5=661ddf97b75320d6004a56160a4a8578
