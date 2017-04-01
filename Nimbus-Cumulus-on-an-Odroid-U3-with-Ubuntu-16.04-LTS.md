@@ -26,6 +26,12 @@ Default login of this image is `odroid/odroid` and `root/odroid`.
 
 Insert the micro SD card into the Odroid computer, connect it with the ethernet cable and the micro USB cable for power suppy and switch on the power supply. The operating system will try to fetch network configuration by using DHCP on the Ethernet interface per default. You can now log in via SSH. A SSH server is running on the Odroid per default and the SSH port 22 is also open per default.
 
+## Expand the File System to make use of the entire Capacity of the micro SD Card
+
+    $ sudo odroid-utility.sh
+
+![Expand the file system with the odroid-utility.sh](https://github.com/christianbaun/s3perf/wiki/images/Odroid_Ubuntu_expand_FS.png)
+
 ## Configure the Time Zone
 
 _This is not required for running Nimbus Cumulus, but it is always useful to configure the operating system properly_
