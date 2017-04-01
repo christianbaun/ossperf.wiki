@@ -32,6 +32,20 @@ Insert the micro SD card into the Odroid computer, connect it with the ethernet 
 
 ![Expand the file system with the odroid-utility.sh](https://github.com/christianbaun/s3perf/wiki/images/Odroid_Ubuntu_expand_FS.png)
 
+## Reduce the amount of memory for the GPU
+
+_This is not required for running Nimbus Cumulus, but the Odroid U3 has just 2 GB of main memory which is not much at all and there is no need to waste some capacity for a graphical user interface which is not used._
+
+    $ sudo odroid-utility.sh
+
+![Disable xorg with the odroid-utility.sh](https://github.com/christianbaun/s3perf/wiki/images/Odroid_Ubuntu_disable_xorg1.png)
+
+![Disable xorg with the odroid-utility.sh](https://github.com/christianbaun/s3perf/wiki/images/Odroid_Ubuntu_disable_xorg2.png)
+
+Disable the display manager:
+
+    $ sudo systemctl disable lightdm.service
+
 ## Configure the Time Zone
 
 _This is not required for running Nimbus Cumulus, but it is always useful to configure the operating system properly_
