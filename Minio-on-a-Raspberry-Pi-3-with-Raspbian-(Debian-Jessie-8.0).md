@@ -122,7 +122,7 @@ This tutorial has been tested with [Minio revision](https://dl.minio.io/server/m
     
     Drive Capacity: 13 GiB Free, 14 GiB Total
 
-## Configure the `~/.s3cfg` file to make `s3cmd` working with Cumulus
+## Configure the `~/.s3cfg` file to make `s3cmd` working with Minio
 
 All required steps are described here: [https://docs.minio.io/docs/s3cmd-with-minio](https://docs.minio.io/docs/s3cmd-with-minio)
 
