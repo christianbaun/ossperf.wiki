@@ -88,3 +88,28 @@ Check the time and date:
 
 
 ## Install Minio
+
+    $ wget https://dl.minio.io/server/minio/release/linux-arm/minio
+    $ chmod +x minio 
+    $ ./minio server s3-storage-folder
+    Created minio configuration file successfully at /home/pi/.minio
+
+    Endpoint:  http://10.0.0.250:9000  http://127.0.0.1:9000
+    AccessKey: J0KSZGB55XZZX3X8NYFY 
+    SecretKey: fA7IfKLS1nV3Y5vZVP9N5M9BtOZ2ZCJKnHhCSMTb 
+    Region:    us-east-1
+    SQS ARNs:  <none>
+
+    Browser Access:
+       http://10.0.0.250:9000  http://127.0.0.1:9000
+    
+    Command-line Access: https://docs.minio.io/docs/minio-client-quickstart-guide
+       $ mc config host add myminio http://10.0.0.250:9000 J0KSZGB55XZZX3X8NYFY fA7IfKLS1nV3Y5vZVP9N5M9BtOZ2ZCJKnHhCSMTb
+    
+    Object API (Amazon S3 compatible):
+       Go:         https://docs.minio.io/docs/golang-client-quickstart-guide
+       Java:       https://docs.minio.io/docs/java-client-quickstart-guide
+       Python:     https://docs.minio.io/docs/python-client-quickstart-guide
+       JavaScript: https://docs.minio.io/docs/javascript-client-quickstart-guide
+    
+    Drive Capacity: 13 GiB Free, 14 GiB Total
