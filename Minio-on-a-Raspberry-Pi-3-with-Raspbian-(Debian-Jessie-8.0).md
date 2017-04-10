@@ -1,4 +1,4 @@
-# Nimbus Cumulus on a Raspberry Pi 3 with Raspbian (Debian Jessie 8.0)
+# Minio on a Raspberry Pi 3 with Raspbian (Debian Jessie 8.0)
 
 The Raspberry Pi 3 single board computer from the [Raspberry Pi Foundation](https://www.raspberrypi.org) has a 1.2 GHz quad-core ARMv8 processor, 1 GByte main memory and a 10/100 Mbps Ethernet interface. 
 
@@ -7,7 +7,7 @@ The Raspberry Pi 3 single board computer from the [Raspberry Pi Foundation](http
 
 This installation tutorial explains the installation of a Raspberry Pi 3 device from scratch and the configuration of [s3cmd](http://s3tools.org) on your computer. 
 
-_This implies that you have already an installation of `s3cmd` on the system you want to use for the interaction with the Cumulus storage service._
+_This implies that you have already an installation of `s3cmd` on the system you want to use for the interaction with the Minio storage service._
 
 ## Fetch and decompress the operating system image
 
@@ -37,7 +37,7 @@ Insert the micro SD card into the Raspberry Pi computer, connect it with the eth
 
 ## Reduce the amount of memory for the GPU
 
-_This is not required for running Nimbus Cumulus, but the Raspberry Pi 3 has just 1 GB of main memory which is not much at all and there is no need to waste 48 MB._
+_This is not required for running Minio, but the Raspberry Pi 3 has just 1 GB of main memory which is not much at all and there is no need to waste 48 MB._
 
 A part of the main memory (just 1 GB) is assigned to the GPU. A pure server does not need a GPU at all. The share can me specified via the `raspi-config` tool. The minimum value is 16 MB, which is more useful compared with the dafault value (64 MB).
 
@@ -51,7 +51,7 @@ After the new value is specified and after a reboot, the new value should be vis
 
 ## Configure the Time Zone
 
-_This is not required for running Nimbus Cumulus, but it is always useful to configure the operating system properly_
+_This is not required for running Minio, but it is always useful to configure the operating system properly_
 
     $ sudo dpkg-reconfigure tzdata
     $ cat /etc/timezone
@@ -61,7 +61,7 @@ It is also possible to specify the time zone via the `raspi-config` tool.
 
 ## Configure NTP to have the correct Time on the Raspberry Pi Computer
 
-_This is not required for running Nimbus Cumulus, but it is always useful to have the correct time on a computer_
+_This is not required for running Minio, but it is always useful to have the correct time on a computer_
 
     $ sudo apt-get update && sudo apt-get install -y ntp ntpdate
 
@@ -83,4 +83,4 @@ Check the time and date:
     Sat, 01 Apr 2017 14:57:33 +0200
 
 
-## Install Nimbus Minio
+## Install Minio
