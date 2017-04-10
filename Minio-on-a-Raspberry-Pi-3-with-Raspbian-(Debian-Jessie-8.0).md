@@ -150,9 +150,16 @@ Now s3cmd should work properly with the Minio service.
 
 ## Some important Stuff
 
-The config file of Cumulus is here:
+The config file of Minio is here:
 
     ~/.minio/config.json
+
+Inside this file, it is among others specified...
+* the user access key and secret access key. This is important in order to keep your credentials- after a restart of  the Minio service.
+* several further credentials and endpoint information (e.g. to AWS-S3 or Google CS) if desired.
+* if the web user interface shall be used.
+* if the server shall print out messages on command line and the logging level.
+* if the server shall write messages in a logfile and the file name as well as the logging level.
 
 If the port number is not specified with option `--address ":<number>"`, the default port number of Minio (`9000`) will be used. 
 
