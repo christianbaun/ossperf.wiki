@@ -154,5 +154,8 @@ The config file of Cumulus is here:
 
     ~/.minio/config.json
 
-If the port number is not specified with option `--address ":<number>"`, the default port number of Minio (`9000`)will be used. 
+If the port number is not specified with option `--address ":<number>"`, the default port number of Minio (`9000`) will be used. 
 
+Minio provides a handy web user interface.
+
+![Minio web user interface](https://github.com/christianbaun/s3perf/wiki/images/Minio_web_ui.png)
