@@ -86,25 +86,33 @@ Check the time and date:
     # date -R
     Sat, 01 Apr 2017 14:57:33 +0200
 
+## Install some packages
+
+They are not required for the installation of Minio, but just nice to have.
+
+    $ sudo apt-get install -y curl htop joe nmap git 
 
 ## Install Minio
 
+All required steps are described in the Minio Quickstart Guide here: [https://github.com/minio/minio/blob/master/README.md](https://github.com/minio/minio/blob/master/README.md)
+
+This tutorial has been tested with [Minio revision](https://dl.minio.io/server/minio/release/linux-arm/) 2017-03-16T21:50:32Z. Later revisions may or may not work.
+
     $ wget https://dl.minio.io/server/minio/release/linux-arm/minio
     $ chmod +x minio 
-    $ ./minio server s3-storage-folder
-    Created minio configuration file successfully at /home/pi/.minio
+    $ ./minio server --address ":8080"  s3-storage-folder 
 
-    Endpoint:  http://10.0.0.250:9000  http://127.0.0.1:9000
+    Endpoint:  http://10.0.0.250:8080  http://127.0.0.1:8080
     AccessKey: J0KSZGB55XZZX3X8NYFY 
     SecretKey: fA7IfKLS1nV3Y5vZVP9N5M9BtOZ2ZCJKnHhCSMTb 
     Region:    us-east-1
     SQS ARNs:  <none>
 
     Browser Access:
-       http://10.0.0.250:9000  http://127.0.0.1:9000
-    
+       http://10.0.0.250:8080  http://127.0.0.1:8080
+
     Command-line Access: https://docs.minio.io/docs/minio-client-quickstart-guide
-       $ mc config host add myminio http://10.0.0.250:9000 J0KSZGB55XZZX3X8NYFY fA7IfKLS1nV3Y5vZVP9N5M9BtOZ2ZCJKnHhCSMTb
+       $ mc config host add myminio http://10.0.0.250:8080 J0KSZGB55XZZX3X8NYFY fA7IfKLS1nV3Y5vZVP9N5M9BtOZ2ZCJKnHhCSMTb
     
     Object API (Amazon S3 compatible):
        Go:         https://docs.minio.io/docs/golang-client-quickstart-guide
@@ -113,3 +121,38 @@ Check the time and date:
        JavaScript: https://docs.minio.io/docs/javascript-client-quickstart-guide
     
     Drive Capacity: 13 GiB Free, 14 GiB Total
+
+## Configure the `~/.s3cfg` file to make `s3cmd` working with Cumulus
+
+All required steps are described here: [https://docs.minio.io/docs/s3cmd-with-minio](https://docs.minio.io/docs/s3cmd-with-minio)
+
+Just these lines need to be modified:
+
+    access_key = J0KSZGB55XZZX3X8NYFY
+    host_base = <the_ip_of_your_raspberry>:8080
+    host_bucket = <the_ip_of_your_raspberry>:8080
+    secret_key = fA7IfKLS1nV3Y5vZVP9N5M9BtOZ2ZCJKnHhCSMTb
+    bucket_location = us-east-1
+    use_https = False
+    signature_v2 = False
+
+Now s3cmd should work properly with the Minio service.
+
+    $ s3cmd mb s3://testbucket
+    Bucket 's3://testbucket/' created
+    $ s3cmd ls
+    2017-04-10 20:31  s3://testbucket
+
+**Important !!!** When using `s3cmd` together with Minio, the buckets names must not contain capital letters. Otherwise you will just get this error message:
+
+    $ s3cmd mb s3://TESTBUCKET
+    ERROR: S3 error: 400 (InvalidBucketName): The specified bucket is not valid.
+
+## Some important Stuff
+
+The config file of Cumulus is here:
+
+    ~/.minio/config.json
+
+If the port number is not specified with option `--address ":<number>"`, the default port number of Minio (`9000`)will be used. 
+
