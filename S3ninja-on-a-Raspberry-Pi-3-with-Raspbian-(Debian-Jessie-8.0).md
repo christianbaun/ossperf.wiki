@@ -108,11 +108,11 @@ This tutorial has been tested with [S3ninja](https://oss.sonatype.org/content/gr
 
 In the configuration file `~/s3ninja/app/application.conf`, the user access key and the secret access key can be found. There is also the path of the S3 data folder and the port number specified. The default port number of S3ninja is `9444`.
 
-Create the default storage path:
+The default storage path needs to be created.
 
     $ mkdir ~/s3ninja/data/s3
     
-Start s3ninja:
+Now, s3ninja can be started.
     
     $ ./sirius.sh start
 
@@ -138,7 +138,7 @@ s3cmd revision 2.7 forces the api to be at `/` but s3ninja does not allow to set
 
     $ sudo apt-get install -y nginx
 
-Modify the configuration file of nginx `/etc/nginx/sites-available/default` in a way that it has just this content:
+The configuration file of nginx `/etc/nginx/sites-available/default` needs only this content:
     
     server {
 	    listen 8080;
