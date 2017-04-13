@@ -7,6 +7,7 @@ Storage services tested with this tool are so far:
 - [Google Cloud Storage (GCS)](https://cloud.google.com/storage/)
 - [Nimbus Cumulus](https://github.com/nimbusproject/nimbus)
 - [Minio](https://github.com/minio/minio)
+- [S3ninja](https://github.com/scireum/s3ninja/)
 
 The deployment of the different available private cloud solutions is a sometimes challenging because of the complex installation and configuration tasks. This wiki provides some installation tutorials. 
 
