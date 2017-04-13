@@ -151,7 +151,7 @@ The configuration file of nginx `/etc/nginx/sites-available/default` needs only 
 	    }
     }
 
-Restart nginx.
+A restart of nginx is now required.
 
     sudo /etc/init.d/nginx restart
     
