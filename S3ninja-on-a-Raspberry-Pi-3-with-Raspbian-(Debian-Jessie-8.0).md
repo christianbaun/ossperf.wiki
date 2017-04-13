@@ -106,8 +106,6 @@ This tutorial has been tested with [S3ninja](https://oss.sonatype.org/content/gr
     $ wget https://oss.sonatype.org/content/groups/public/com/scireum/s3ninja/2.7/s3ninja-2.7-zip.zip
     $ unzip s3ninja-2.7-zip.zip
 
-In the configuration file `~/s3ninja/app/application.conf`, the user access key and the secret access key can be found. There is also the path of the S3 data folder and the port number specified. The default port number of S3ninja is `9444`.
-
 The default storage path needs to be created.
 
     $ mkdir ~/s3ninja/data/s3
@@ -178,6 +176,8 @@ Now s3cmd should work properly with the S3ninja service.
 ## Some important Stuff
 
 S3ninja emulates the S3 API for development and testing purposes. The developers do not recommend it for production systems because it neither provides scalability nor replication or proper security.
+
+In the configuration file `~/s3ninja/app/application.conf`, the user access key and the secret access key can be found. There is also the path of the S3 data folder (`~/s3ninja/data/s3`) and the port number specified. The default port number of S3ninja is `9444`.
 
 S3ninja provides a handy web user interface.
 
