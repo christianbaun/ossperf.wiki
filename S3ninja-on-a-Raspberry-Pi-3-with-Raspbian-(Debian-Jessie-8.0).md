@@ -183,4 +183,7 @@ S3ninja provides a handy web user interface.
 
 ![S3ninja web user interface](https://github.com/christianbaun/s3perf/wiki/images/S3ninja_web_ui.png)
 
+![S3ninja web user interface 2](https://github.com/christianbaun/s3perf/wiki/images/S3ninja_web_ui_2.png)
+
+
 
