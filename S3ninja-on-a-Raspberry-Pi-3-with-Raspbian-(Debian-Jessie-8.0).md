@@ -32,6 +32,17 @@ Older Raspian versions started the SSH server by default. Because of security re
 
 Insert the micro SD card into the Raspberry Pi computer, connect it with the ethernet cable and the micro USB cable for power suppy and switch on the power supply. The operating system will try to fetch network configuration by using DHCP on the Ethernet interface per default. If you activated the SSH server, you can now log in via SSH.
 
+The system used with this tutorial had these characteristics
+
+    $ lsb_release -a
+    No LSB modules are available.
+    Distributor ID:	Raspbian
+    Description:	Raspbian GNU/Linux 8.0 (jessie)
+    Release:	8.0
+    Codename:	jessie
+    $ uname -a
+    Linux raspberrypi 4.4.50-v7+ #970 SMP Mon Feb 20 19:18:29 GMT 2017 armv7l GNU/Linux
+
 ## Expand the File System to make use of the entire Capacity of the micro SD Card
 
     $ sudo raspi-config
