@@ -120,9 +120,9 @@ Some of them are required for the installation of Cumulus. Some are just nice to
 **5) Create a new folder for Cumulus and install the storage service into it**
 
     $ mkdir ~/cumulus
-    $ ./nimbus-iaas-2.10.1-src/cumulus/cumulus-install.sh ~/cumulus**
+    $ ./nimbus-iaas-2.10.1-src/cumulus/cumulus-install.sh ~/cumulus
 
-**6) Insert the search path into the bashrc file and restart the bash
+**6) Insert the search path into the bashrc file and restart the bash**
 
     $ echo "export CUMULUS_HOME=~/cumulus" > ~/.bashrc
     $ bash
