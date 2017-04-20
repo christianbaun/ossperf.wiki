@@ -50,7 +50,7 @@ The system used with this tutorial had these characteristics
 ![Expand the file system with raspi-config](https://github.com/christianbaun/s3perf/wiki/images/Raspbian_Jessie_expand_FS1.png)
 ![Expand the file system with raspi-config](https://github.com/christianbaun/s3perf/wiki/images/Raspbian_Jessie_expand_FS2.png)
 
-## Reduce the amount of memory for the GPU
+## Reduce the Amount of Memory for the GPU
 
 _This is not required for running S3ninja, but the Raspberry Pi 3 has just 1 GB of main memory which is not much at all and there is no need to waste 48 MB._
 

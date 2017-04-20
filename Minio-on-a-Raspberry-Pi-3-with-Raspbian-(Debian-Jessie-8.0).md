@@ -150,12 +150,18 @@ Now s3cmd should work properly with the Minio service.
 
 ## Some important Stuff
 
+The user access key and secret access key can be specified via the environment variables `MINIO_ACCESS_KEY` and `MINIO_SECRET_KEY`.
+
+Minio provides internal replication of the object data via multiple local folders. 
+
+    $ minio server /mnt/folder1 /mnt/folder2/ /mnt/folder3/ /mnt/folder4/ 
+
 The config file of Minio is here:
 
     ~/.minio/config.json
 
 Inside this file, it is among others specified...
-* the user access key and secret access key. This is important in order to keep your credentials- after a restart of  the Minio service.
+* the user access key and secret access key. This is important in order to keep your credentials- after a restart of the Minio service.
 * several further credentials and endpoint information (e.g. to AWS-S3 or Google CS) if desired.
 * if the web user interface shall be used.
 * if the server shall print out messages on command line and the logging level.
