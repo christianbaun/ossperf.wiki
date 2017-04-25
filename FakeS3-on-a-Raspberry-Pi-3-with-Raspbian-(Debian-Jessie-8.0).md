@@ -190,3 +190,36 @@ Now s3cmd should work properly with the Fake S3 service.
 Fake S3 works case sensitive. It accepts bucket names, which are encoded entirely in lower case letters, as well as bucket names, which are encoded in upper case letters.
 
 The default access key is `123`, with the default secret access key is `abc`. It is unclear how to modify the specify different credentials.
+
+Some bugs of Fake S3 revision 1.0.0 have been observed. One example: Removing a bucket does not work properly. 
+
+    $ s3cmd ls
+    $ s3cmd mb s3://s3perf-testbucket
+    Bucket 's3://s3perf-testbucket/' created
+    $ s3cmd ls
+    2017-04-25 15:33  s3://s3perf-testbucket
+    $ s3cmd rb s3://s3perf-testbucket
+    Bucket 's3://s3perf-testbucket/' removed
+    $ s3cmd ls
+    2017-04-25 15:33  s3://s3perf-testbucket
+    $ s3cmd ls s3://s3perf-testbucket
+    ERROR: Bucket 's3perf-testbucket' does not exist
+    ERROR: S3 error: 404 (NoSuchBucket): The resource you requested does not exist
+    $ s3cmd rb s3://s3perf-testbucket
+    ERROR: Error parsing xml: syntax error: line 1, column 48
+    ERROR: <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+    <HTML>
+      <HEAD><TITLE>Internal Server Error</TITLE></HEAD>
+      <BODY>
+	<H1>Internal Server Error</H1>
+	The bucket you tried to delete is not empty.
+	<HR>
+	<ADDRESS>
+	WEBrick/1.3.1 (Ruby/2.1.5/2014-11-13) OpenSSL/1.0.1t at
+	10.0.0.253:8080
+	</ADDRESS>
+      </BODY>
+    </HTML>
+
+    WARNING: Retrying failed request: / (500 (Internal Server Error))
+    WARNING: Waiting 3 sec...
