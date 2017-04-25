@@ -82,20 +82,19 @@ _This is not required for running the S3rver, but it is always useful to have th
 
 Now the time sould be synchronized with several NTP servers.
 
-    $ ntpq -p
-         remote           refid      st t when poll reach   delay   offset  jitter
+    $ ntpq -p 
+	remote           refid      st t when poll reach   delay   offset  jitter
     ==============================================================================
-    *time3.hs-augsbu 129.69.1.153     2 u    -  128  377   31.891    7.194   1.053
-    -hotel.zq1.de    235.106.237.243  3 u  113  128  377   38.442    0.272   0.896
-    +bandersnatch.ro 213.239.154.12   3 u   75  128  377   28.497    6.777   3.761
-    -ntp.janetzki.eu 46.4.77.168      3 u   90  128  377   35.747   -0.316  27.235
-    +fritz.box       194.25.134.196   3 u   62  128  377    0.368    4.667   0.674
-
+    *static-96-244-9 192.168.10.254   2 u  158  256  377  124.848    7.742   2.899
+    -ns.al-abrarcom. 193.11.166.20    2 u   24  256  377  137.600   -0.496   8.142
+    -hotel.zq1.de    235.106.237.243  3 u  159  256  377   35.700   -0.922   2.287
+    +www.mistersixt. 157.224.22.179   3 u  255  256  377   35.595    5.157   3.160
+    +fritz.box       192.86.14.67     3 u  198  256  377    0.465    6.749   2.049
 
 Check the time and date:
 
     # date -R
-    Sat, 01 Apr 2017 14:57:33 +0200
+    Tue, 25 Apr 2017 12:04:19 +0200
 
 ## Install some packages
 
