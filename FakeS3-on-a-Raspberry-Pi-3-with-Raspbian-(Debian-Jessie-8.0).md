@@ -83,19 +83,18 @@ _This is not required for running Fake S3, but it is always useful to have the c
 Now the time sould be synchronized with several NTP servers.
 
     $ ntpq -p
-         remote           refid      st t when poll reach   delay   offset  jitter
+	remote           refid      st t when poll reach   delay   offset  jitter
     ==============================================================================
-    *time3.hs-augsbu 129.69.1.153     2 u    -  128  377   31.891    7.194   1.053
-    -hotel.zq1.de    235.106.237.243  3 u  113  128  377   38.442    0.272   0.896
-    +bandersnatch.ro 213.239.154.12   3 u   75  128  377   28.497    6.777   3.761
-    -ntp.janetzki.eu 46.4.77.168      3 u   90  128  377   35.747   -0.316  27.235
-    +fritz.box       194.25.134.196   3 u   62  128  377    0.368    4.667   0.674
-
+    +fry.celeborn.de 192.53.103.103   2 u   33   64    1   35.674   -0.135   0.233
+    *business-90-187 .PPS.            1 u   32   64    1  285.478    2.081   5.360
+    -ns1.customer-re 192.53.103.108   2 u   31   64    1   26.315    4.983   0.193
+    +ns1.univ-montp3 195.83.222.27    2 u    7   64    3   48.498    1.842   0.376
+    fritz.box       192.86.14.67     3 u    8   64    3    0.789    5.124   0.404
 
 Check the time and date:
 
-    # date -R
-    Sat, 01 Apr 2017 14:57:33 +0200
+    $ date -R
+    Tue, 25 Apr 2017 14:20:23 +0200
 
 ## Install some packages
 
@@ -107,39 +106,87 @@ Some of them are not required for the installation of Fake S3, but just nice to 
     
 ## Install the Fake S3
 
-[Fake S3 revision v0.2.4](https://github.com/jubos/fake-s3/releases) is the last one, which is free software (MIT-LICENSE)
-
-
-    $ cd ~ && wget https://github.com/jubos/fake-s3/archive/v0.2.4.zip
-    $ unzip v0.2.4.zip
-
 Install Ruby 
 
     $ sudo apt-get install ruby rubygems
-    
-Intall some gems
 
-    $ sudo gem install thor
-    Fetching: thor-0.19.4.gem (100%)
-    Successfully installed thor-0.19.4
-    1 gem installed
-    Installing ri documentation for thor-0.19.4...
-    Installing RDoc documentation for thor-0.19.4...
+    $ dpkg -l | grep ruby
+    ii  libruby2.1:armhf               2.1.5-2+deb8u3                    armhf        Libraries necessary to run Ruby 2.1
+    ii  ruby                           1:2.1.5+deb8u2                    all          Interpreter of object-oriented scripting language Ruby (default version)
+    ii  ruby2.1                        2.1.5-2+deb8u3                    armhf        Interpreter of object-oriented scripting language Ruby
+    ii  rubygems-integration           1.8                               all          integration of Debian Ruby packages with Rubygems
 
+
+## Install Fake S3
+
+This command deploys the lastest revision of Fake S3 (which is 1.0.0)
+
+    $ gem install fakes3
+
+    $ gem list
+
+    *** LOCAL GEMS ***
+
+    bigdecimal (1.2.4)
+    builder (3.2.3)
+    fakes3 (1.0.0)
+    io-console (0.4.2)
+    json (1.8.1)
+    minitest (4.7.5)
+    psych (2.0.5)
+    rake (10.1.0)
+    rdoc (4.1.0)
+    test-unit (2.1.5.0)
+    thor (0.19.4)
+
+
+[Fake S3 revision v0.2.4](https://github.com/jubos/fake-s3/releases) is the last one, which is free software (MIT-LICENSE). It can be deployed this way:
     
+    $ cd ~ && wget https://github.com/jubos/fake-s3/archive/v0.2.4.zip
+    $ unzip v0.2.4.zip
+
+Later revisions are not licensed according to a software license which complies with the open source definition of the [Open Source Initiative](https://opensource.org) (OSI).
     
+
 Create a storage path for objects and buckets
 
     $ mkdir ~/s3folder
     
-Start Fake S3
-    $ cd ~/fake-s3-0.2.4/bin
-    $ ./fakes3 -r ~/s3folder -p 8080
+Start Fake S3 (version 1.0.0)
 
-The default access key is `123`, with the default secret access key is `abc`
+    $ fakes3 version
+    ======================
+    FakeS3 1.0.0
+
+    Copyright 2012, Curtis Spencer (@jubos)
+
+    $ fakes3 -r ~/s3folder -p 8080
+    Loading FakeS3 with /home/pi/s3folder on port 8080 with hostname s3.amazonaws.com
+    [2017-04-25 15:14:34] INFO  WEBrick 1.3.1
+    [2017-04-25 15:14:34] INFO  ruby 2.1.5 (2014-11-13) [arm-linux-gnueabihf]
+    [2017-04-25 15:14:34] INFO  WEBrick::HTTPServer#start: pid=823 port=8080
+
+## Configure the `~/.s3cfg` file to make `s3cmd` working with Fake S3
+
+Just these lines need to be modified:
+
+    access_key = 123
+    host_base = <the_ip_of_your_raspberry>:8080
+    host_bucket = <the_ip_of_your_raspberry>:8080
+    secret_key = abc
+    use_https = False
+
+Now s3cmd should work properly with the Fake S3 service.
+
+    $ s3cmd mb s3://testbucket
+    Bucket 's3://testbucket/' created
+    $ s3cmd ls
+    2017-04-25 15:13  s3://testbucket
+    $ s3cmd rb s3://testbucket
+    Bucket 's3://testbucket/' removed
 
 ## Some important Stuff
 
+Fake S3 works case sensitive. It accepts bucket names, which are encoded entirely in lower case letters, as well as bucket names, which are encoded in upper case letters.
 
-    
-
+The default access key is `123`, with the default secret access key is `abc`. It is unclear how to modify the specify different credentials.
