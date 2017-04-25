@@ -171,7 +171,8 @@ Now s3cmd should work properly with the Cumulus service.
     $ s3cmd ls
     2017-04-01 11:09  s3://TESTBUCKET
 
-**Important !!!** When using `s3cmd` together with Cumulus, all buckets have to start with a capital letter. Otherwise you will just get this error message:
+**Important !!!** When using Cumulus, all bucket names need to be encoded entirely in upper case letters. Otherwise you will just get this error message:
+
 
     $ s3cmd mb s3://testbucket
     WARNING: Retrying failed request: /?location (500 (InternalError): We encountered an internal error. Please try again.)

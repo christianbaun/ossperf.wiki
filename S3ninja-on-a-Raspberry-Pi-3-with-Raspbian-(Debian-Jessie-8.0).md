@@ -188,6 +188,8 @@ Now s3cmd should work properly with the S3ninja service.
 
 S3ninja emulates the S3 API for development and testing purposes. The developers do not recommend it for production systems because it neither provides scalability nor replication or proper security.
 
+**Important !!!** When using S3ninja, all bucket names need to be encoded entirely in upper case letters. Otherwise you will just get an error message
+
 In the configuration file `~/s3ninja/app/application.conf`, the user access key and the secret access key can be found. There is also the path of the S3 data folder (`~/s3ninja/data/s3`) and the port number specified. The default port number of S3ninja is `9444`.
 
 S3ninja provides a handy web user interface.
