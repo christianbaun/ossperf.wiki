@@ -191,7 +191,7 @@ Fake S3 works case sensitive. It accepts bucket names, which are encoded entirel
 
 The default access key is `123`, with the default secret access key is `abc`. It is unclear how to modify the specify different credentials.
 
-Some bugs of Fake S3 revision 1.0.0 have been observed. One example: Removing a bucket does not work properly. 
+Some bugs of Fake S3 revision 1.0.0 have been observed. One example: [Removing buckets does not work properly](https://github.com/jubos/fake-s3/issues/172). 
 
     $ s3cmd ls
     $ s3cmd mb s3://s3perf-testbucket
