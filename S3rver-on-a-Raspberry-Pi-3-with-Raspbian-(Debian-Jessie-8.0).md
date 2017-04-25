@@ -146,7 +146,7 @@ Now, s3rver can be started.
     
 **Important !!!** If the IP address is not specified when `s3rver` is started, its port is only accessible from localhost. 
 
-## Configure the `~/.s3cfg` file to make `s3cmd` working with S3ninja
+## Configure the `~/.s3cfg` file to make `s3cmd` working with S3rver
 
 Just these lines need to be modified:
 
@@ -156,7 +156,7 @@ Just these lines need to be modified:
     secret_key = abc
     use_https = False
 
-Now s3cmd should work properly with the S3ninja service.
+Now s3cmd should work properly with the S3rver service.
 
     $  s3cmd mb s3://testbucket
     Bucket 's3://testbucket/' created
