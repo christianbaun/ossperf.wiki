@@ -7,7 +7,7 @@ The Raspberry Pi 3 single board computer from the [Raspberry Pi Foundation](http
 
 This installation tutorial explains the installation of a Raspberry Pi 3 device from scratch and the configuration of [s3cmd](http://s3tools.org) on your computer. 
 
-_This implies that you have already an installation of `s3cmd` on the system you want to use for the interaction with the [Scality S3 Server](https://github.com/scality/S3) storage service._
+_This implies that you have already an installation of `s3cmd` on the system you want to use for the interaction with the [Scality S3](https://github.com/scality/S3) storage service._
 
 ## Fetch and decompress the operating system image
 
@@ -16,18 +16,18 @@ _This implies that you have already an installation of `s3cmd` on the system you
 
 ## Write the image on a local micro SD card
 
-Check which one is the correct device! If you use an internal card reader, it is often `/dev/mmcblk0`, when using an external card reader, it is often `/dev/sdb`.
+Check which one is the correct device! If you use an internal card reader, it is often `/dev/mmcblk0`, when using an external card reader, it is often `/dev/sdX` (replace `X` with the correct character).
 
-    dd bs=1M if=ubuntu-16.04-preinstalled-server-armhf+raspi3.img of=/dev/mmcblk0 && sync# 
+    # dd bs=1M if=ubuntu-16.04-preinstalled-server-armhf+raspi3.img of=/dev/mmcblk0 && sync 
 
-Default login of this image is `ubuntu/ubuntu`. To become user root, execute `sudo su`.
+The default login of this image is `ubuntu/ubuntu`. To become user root, execute `sudo su`.
 
-Ths Ubuntu image will automatically resize the partitions on first boot and it forces the user to modify the password. This means it is required to start first with a monitor and keyboard. Afterwards, an SSH server ist started per default. 
+This Ubuntu image will automatically resize the partitions on first boot and it forces the user to modify the password. This means, it is required to start first with a monitor and keyboard. Afterwards the new password has been set, a SSH server ist started per default. 
 
 
 ## Start the Raspberry Pi Computer
 
-Insert the micro SD card into the Raspberry Pi computer, connect it with the ethernet cable and the micro USB cable for power suppy and switch on the power supply. The operating system will try to fetch network configuration by using DHCP on the Ethernet interface per default. If you activated the SSH server, you can now log in via SSH.
+Insert the micro SD card into the Raspberry Pi computer, connect it with the ethernet cable and the micro USB cable for power suppy and switch on the power supply. The operating system will try to fetch network configuration by using DHCP on the Ethernet interface per default. You can now log in via SSH.
 
 The system used with this tutorial had these characteristics
 
@@ -42,17 +42,15 @@ The system used with this tutorial had these characteristics
 
 ## Configure the Time Zone
 
-_This is not required for running the Scality S3 Server, but it is always useful to configure the operating system properly_
+_This is not required for running Scality S3, but it is always useful to configure the operating system properly_
 
     $ sudo dpkg-reconfigure tzdata
     $ cat /etc/timezone
     Europe/Berlin
 
-It is also possible to specify the time zone via the `raspi-config` tool.
-
 ## Configure NTP to have the correct Time on the Raspberry Pi Computer
 
-_This is not required for running the Scality S3 Server, but it is always useful to have the correct time on a computer_
+_This is not required for running Scality S3, but it is always useful to have the correct time on a computer_
 
     $ sudo apt-get update && sudo apt-get install -y ntp ntpdate
 
@@ -92,14 +90,12 @@ Check the time and date:
     
 ## Install some packages
 
-Some of them are not required for the installation of Scality S3 Server, but just nice to have.
+Some of them are not required for the installation of Scality S3, but just nice to have.
 
-    $ sudo apt-get install -y curl htop joe nmap git
-    apt-get install -y python git build-essential --no-install-recommends
+    $ sudo apt-get install -y curl htop joe nmap git python build-essential     
     
     
-    
-Install required node.js and npn from [here](https://github.com/nodesource/distributions)
+Install Node.js and `npn` from [here](https://github.com/nodesource/distributions).
 
     $ curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
     $ sudo apt-get install -y nodejs
@@ -110,8 +106,8 @@ Install required node.js and npn from [here](https://github.com/nodesource/distr
     v6.10.2
 
 
-    
-1 GB of main memory is not enought to run Scality S3. In order to get the service running, it is mandatory to create a Swap file
+1 GB of main memory is not enough to run Scality S3. In order to avoid this problem, a Swap partition of at least 1 GB of size or a Swap file is required. These commands create a Swap file with 2 GB of size.
+
 
     $ sudo mkdir -p /var/cache/swap
     $ sudo fallocate -l 2G /var/cache/swap/swap0
@@ -119,15 +115,15 @@ Install required node.js and npn from [here](https://github.com/nodesource/distr
     $ sudo mkswap /var/cache/swap/swap0
     $ sudo swapon /var/cache/swap/swap0
 
-Insert a line into the file `/etc/fstab`
+Insert this line into the file `/etc/fstab`
 
     /var/cache/swap/swap0    none    swap    sw      0 0
 
     
-## Get the source code    
+## Get the source code of the Scality S3 service 
 
-    $ git clone https://github.com/scality/S3.git
-    $ cd S3/
+    $ cd ~ && git clone https://github.com/scality/S3.git
+    $ cd ~/S3/
 
 ## Install the dependencies
 
@@ -138,7 +134,7 @@ Insert a line into the file `/etc/fstab`
     $ npm start
 
 
-## Configure the `~/.s3cfg` file to make `s3cmd` working with S3ninja
+## Configure the `~/.s3cfg` file to make `s3cmd` working with Scality S3
 
 Just these lines need to be modified:
 
@@ -148,7 +144,7 @@ Just these lines need to be modified:
     secret_key = verySecretKey1
     use_https = False
 
-Now s3cmd should work properly with the S3ninja service.
+Now s3cmd should work properly with the Scality S3 service.
 
     $ s3cmd mb s3://testbucket
     Bucket 's3://testbucket/' created
@@ -160,8 +156,6 @@ Now s3cmd should work properly with the S3ninja service.
     
 ## Some important Stuff
 
-1 GB of main memory is not enought to run Scality S3. In order to avoid this problem, a Swap partition of at least 1 GB of size or a Swap file is required. See [here](https://wiki.ubuntuusers.de/Swap/) for more information.
+The user access key and secret access key can be specified in this file `~/S3/conf/authdata.json`.
 
-The user access key and secret access keys can be specified in this file `~/S3/conf/authdata.json`.
-
-In the configuration file `~/S3/config.json`, the port number is specified. The default port number of S3ninja is `8000`.
+In the configuration file `~/S3/config.json`, the port number is specified. The default port number of Scality S3 is `8000`.
