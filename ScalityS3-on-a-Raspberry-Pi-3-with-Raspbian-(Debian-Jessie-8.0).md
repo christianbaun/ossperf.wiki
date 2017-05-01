@@ -103,56 +103,28 @@ Some of them are not required for the installation of Scality S3 Server, but jus
 
     $ sudo apt-get install -y curl htop joe nmap git
     
-Install Docker as user root!
-
-    # curl -sSL https://get.docker.com | sh
-    ...
-    + sh -c docker version
-    Client:
-    Version:      17.04.0-ce
-    API version:  1.28
-    Go version:   go1.7.5
-    Git commit:   4845c56
-    Built:        Mon Apr  3 18:22:23 2017
-    OS/Arch:      linux/arm
-
-    Server:
-    Version:      17.04.0-ce
-    API version:  1.28 (minimum version 1.12)
-    Go version:   go1.7.5
-    Git commit:   4845c56
-    Built:        Mon Apr  3 18:22:23 2017
-    OS/Arch:      linux/arm
-    Experimental: false
-    ...
-
-Allow the user `pi` to use Docker as non-root user too by adding him to the `docker` group
-
-    # sudo usermod -aG docker pi
     
-## Install the Scality S3 Server
+Install required node.js and npn from [here](https://github.com/nodesource/distributions)
 
-Start the Scality S3 Server inside a docker container (the download is done automativally) with a file backend on port 8000
-
-    # docker run -d --name s3server -p 8000:8000 scality/s3server
-
-The default access key is `accessKey1`, with the default secret access key is `verySecretKey1`
-
-The server (container) may now be stopped and started again with these commands
-
-    $ docker stop s3server
-    $ docker start s3server
-
-## Some important Stuff
-
-It does not work up to now on the Raspberry Pi 3 with Debian Jessie!
-
-    $ docker start s3server
-    s3server
-    $ docker ps
-    CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
-    $ docker logs s3server
-    standard_init_linux.go:178: exec user process caused "exec format error"
+    $ curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
+    $ sudo apt-get install -y nodejs
     
-    
+    $ npm -version
+    3.10.10
+    $ nodejs --version
+    v6.10.2
 
+## Get the source code    
+
+    $ git clone https://github.com/scality/S3.git
+    $ cd S3/
+
+## Install the dependenciesls
+
+    $ npm install
+
+## Run Scality S3 with a file backend
+
+    $ npm start
+
+As result, the service does not start. Despite some success stories like [this one](https://www.linux-toys.com/?p=1014), in April 2017 it was impossible to get the latest Scality S3 source code running inside Raspbian from March 2017.

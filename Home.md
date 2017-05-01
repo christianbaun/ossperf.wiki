@@ -10,6 +10,7 @@ Storage services tested with this tool are so far:
 - [S3ninja](https://github.com/scireum/s3ninja/)
 - [S3rver](https://github.com/jamhall/s3rver/)
 - [Fake S3](https://github.com/jubos/fake-s3)
+- [Scality S3](https://github.com/scality/S3)
 
 The deployment of the different available private cloud solutions is a sometimes challenging because of the complex installation and configuration tasks. This wiki provides some installation tutorials. 
 
