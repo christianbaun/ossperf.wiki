@@ -3,17 +3,17 @@
 ## Deploy Storage Services
 * **Nimbus Cumulus** on...
   * [[Odroid U3 with Ubuntu 16.04|Nimbus-Cumulus-on-an-Odroid-U3-with-Ubuntu-16.04-LTS]]
-  * [[Raspberry Pi 3 with Raspbian Jessie|Nimbus-Cumulus-on-a-Raspberry-Pi-3-with-Raspbian-(Debian-Jessie-8.0)]]
+  * [[RasPi3 with Raspbian Jessie|Nimbus-Cumulus-on-a-Raspberry-Pi-3-with-Raspbian-(Debian-Jessie-8.0)]]
 * **Minio** on...
-  * [[Raspberry Pi 3 with Raspbian Jessie|Minio-on-a-Raspberry-Pi-3-with-Raspbian-(Debian-Jessie-8.0)]]
+  * [[RasPi3 with Raspbian Jessie|Minio-on-a-Raspberry-Pi-3-with-Raspbian-(Debian-Jessie-8.0)]]
 * **S3ninja** on...
-  * [[Raspberry Pi 3 with Raspbian Jessie|S3ninja-on-a-Raspberry-Pi-3-with-Raspbian-(Debian-Jessie-8.0)]]
+  * [[RasPi3 with Raspbian Jessie|S3ninja-on-a-Raspberry-Pi-3-with-Raspbian-(Debian-Jessie-8.0)]]
 * **S3rver** on...
-  * [[Raspberry Pi 3 with Raspbian Jessie|S3rver-on-a-Raspberry-Pi-3-with-Raspbian-(Debian-Jessie-8.0)]]
+  * [[RasPi3 with Raspbian Jessie|S3rver-on-a-Raspberry-Pi-3-with-Raspbian-(Debian-Jessie-8.0)]]
 * **Fake S3** on...
-  * [[Raspberry Pi 3 with Raspbian Jessie|FakeS3-on-a-Raspberry-Pi-3-with-Raspbian-(Debian-Jessie-8.0)]]
+  * [[RasPi3 with Raspbian Jessie|FakeS3-on-a-Raspberry-Pi-3-with-Raspbian-(Debian-Jessie-8.0)]]
 * **Scality S3** on...
-  * [[Raspberry Pi 3 with Ubuntu 16.04|ScalityS3-on-a-Raspberry-Pi-3-with-Ubuntu-Server-16.04]]
+  * [[RasPi3 with Ubuntu 16.04|ScalityS3-on-a-Raspberry-Pi-3-with-Ubuntu-Server-16.04]]
 
 
 ## Performance
