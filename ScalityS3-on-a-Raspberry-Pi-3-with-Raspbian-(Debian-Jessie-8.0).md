@@ -7,7 +7,7 @@ The Raspberry Pi 3 single board computer from the [Raspberry Pi Foundation](http
 
 This installation tutorial explains the installation of a Raspberry Pi 3 device from scratch and the configuration of [s3cmd](http://s3tools.org) on your computer. 
 
-_This implies that you have already an installation of `s3cmd` on the system you want to use for the interaction with the [Scality S3 Server](https://github.com/scality/S3) storage service._
+_This implies that you have already an installation of `s3cmd` on the system you want to use for the interaction with the [Scality S3](https://github.com/scality/S3) storage service._
 
 ## Fetch and decompress the operating system image
 
@@ -32,7 +32,7 @@ Older Raspian versions started the SSH server by default. Because of security re
 
 Insert the micro SD card into the Raspberry Pi computer, connect it with the ethernet cable and the micro USB cable for power suppy and switch on the power supply. The operating system will try to fetch network configuration by using DHCP on the Ethernet interface per default. If you activated the SSH server, you can now log in via SSH.
 
-The system used with this tutorial had these characteristics
+The system used with this tutorial had these characteristics:
 
     $ lsb_release -a
     No LSB modules are available.
@@ -66,17 +66,15 @@ After the new value is specified and after a reboot, the new value should be vis
 
 ## Configure the Time Zone
 
-_This is not required for running the Scality S3 Server, but it is always useful to configure the operating system properly_
+_This is not required for running Scality S3, but it is always useful to configure the operating system properly_
 
     $ sudo dpkg-reconfigure tzdata
     $ cat /etc/timezone
     Europe/Berlin
 
-It is also possible to specify the time zone via the `raspi-config` tool.
-
 ## Configure NTP to have the correct Time on the Raspberry Pi Computer
 
-_This is not required for running the Scality S3 Server, but it is always useful to have the correct time on a computer_
+_This is not required for running Scality S3, but it is always useful to have the correct time on a computer_
 
     $ sudo apt-get update && sudo apt-get install -y ntp ntpdate
 
@@ -99,12 +97,12 @@ Check the time and date:
 
 ## Install some packages
 
-Some of them are not required for the installation of Scality S3 Server, but just nice to have.
+Some of them are not required for the installation of Scality S3, but just nice to have.
 
-    $ sudo apt-get install -y curl htop joe nmap git
+    $ sudo apt-get install -y curl htop joe nmap git python build-essential     
     
     
-Install required node.js and npn from [here](https://github.com/nodesource/distributions)
+Install Node.js and `npn` from [here](https://github.com/nodesource/distributions).
 
     $ curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
     $ sudo apt-get install -y nodejs
@@ -114,12 +112,26 @@ Install required node.js and npn from [here](https://github.com/nodesource/distr
     $ nodejs --version
     v6.10.2
 
-## Get the source code    
+1 GB of main memory is not enough to run Scality S3. In order to avoid this problem, a Swap partition of at least 1 GB of size or a Swap file is required. These commands create a Swap file with 2 GB of size.
 
-    $ git clone https://github.com/scality/S3.git
-    $ cd S3/
 
-## Install the dependenciesls
+    $ sudo mkdir -p /var/cache/swap
+    $ sudo fallocate -l 2G /var/cache/swap/swap0
+    $ sudo chmod 0600 /var/cache/swap/swap0
+    $ sudo mkswap /var/cache/swap/swap0
+    $ sudo swapon /var/cache/swap/swap0
+
+Insert this line into the file `/etc/fstab`
+
+    /var/cache/swap/swap0    none    swap    sw      0 0
+
+    
+## Get the source code of the Scality S3 service   
+
+    $ cd ~ && git clone https://github.com/scality/S3.git
+    $ cd ~/S3/
+
+## Install the dependencies
 
     $ npm install
 
@@ -127,4 +139,49 @@ Install required node.js and npn from [here](https://github.com/nodesource/distr
 
     $ npm start
 
-As result, the service does not start. Despite some success stories like [this one](https://www.linux-toys.com/?p=1014), in April 2017 it was impossible to get the latest Scality S3 source code running inside Raspbian from March 2017.
+
+## Configure the `~/.s3cfg` file to make `s3cmd` working with Scality S3
+
+Just these lines need to be modified:
+
+    access_key = accessKey1
+    host_base = <the_ip_of_your_raspberry>:8000
+    host_bucket = <the_ip_of_your_raspberry>:8000
+    secret_key = verySecretKey1
+    use_https = False
+
+Now s3cmd should work properly with the Scality S3 service.
+
+    $ s3cmd mb s3://testbucket
+    Bucket 's3://testbucket/' created
+    $ s3cmd ls
+    2017-05-02 07:40  s3://testbucket
+    $ s3cmd put /etc/hostname s3://testbucket
+    upload: '/etc/hostname' -> 's3://testbucket/hostname'  [1 of 1]
+    6 of 6   100% in    0s    62.34 B/s  done
+    $ s3cmd ls s3://testbucket
+    2017-05-02 07:41         6   s3://testbucket/hostname
+    $ s3cmd get s3://testbucket/hostname /tmp/
+    download: 's3://testbucket/hostname' -> '/tmp/hostname'  [1 of 1]
+    6 of 6   100% in    0s   126.77 B/s  done
+    $ s3cmd del s3://testbucket/hostname
+    delete: 's3://testbucket/hostname'
+    $ s3cmd rb s3://testbucket
+    Bucket 's3://testbucket/' removed
+
+## Some important Stuff
+
+The user access key and secret access key can be specified in this file `~/S3/conf/authdata.json`.
+
+The user access key and secret access key can also be specified via the environment variables `SCALITY_ACCESS_KEY_ID` and `SCALITY_SECRET_ACCESS_KEY`. If these are set, anything in the file `authdata.json` will be ignored.
+
+In the configuration file `~/S3/config.json`, the port number is specified. The default port number of Scality S3 is `8000`.
+
+The metadata will be saved in the `localMetadata` directory and the object data will be saved in the `localData` directory within the `~/S3` directory. According to the tutorial [here](https://github.com/scality/S3), it is possible to specify the path of the object data and metadata directories with the environment variables `S3DATAPATH` and `S3METADATAPATH`. Example:
+
+    mkdir -m 700 $(pwd)/myFavoriteDataPath
+    mkdir -m 700 $(pwd)/myFavoriteMetadataPath
+    export S3DATAPATH="$(pwd)/myFavoriteDataPath"
+    export S3METADATAPATH="$(pwd)/myFavoriteMetadataPath"
+    npm start
+

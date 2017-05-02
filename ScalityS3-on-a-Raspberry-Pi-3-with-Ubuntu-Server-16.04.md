@@ -29,7 +29,7 @@ This Ubuntu image will automatically resize the partitions on first boot and it 
 
 Insert the micro SD card into the Raspberry Pi computer, connect it with the ethernet cable and the micro USB cable for power suppy and switch on the power supply. The operating system will try to fetch network configuration by using DHCP on the Ethernet interface per default. You can now log in via SSH.
 
-The system used with this tutorial had these characteristics
+The system used with this tutorial had these characteristics:
 
     $ lsb_release -a
     No LSB modules are available.
@@ -156,6 +156,18 @@ Now s3cmd should work properly with the Scality S3 service.
     
 ## Some important Stuff
 
+
 The user access key and secret access key can be specified in this file `~/S3/conf/authdata.json`.
 
+The user access key and secret access key can also be specified via the environment variables `SCALITY_ACCESS_KEY_ID` and `SCALITY_SECRET_ACCESS_KEY`. If these are set, anything in the file `authdata.json` will be ignored.
+
 In the configuration file `~/S3/config.json`, the port number is specified. The default port number of Scality S3 is `8000`.
+
+The metadata will be saved in the `localMetadata` directory and the object data will be saved in the `localData` directory within the `~/S3` directory. According to the tutorial [here](https://github.com/scality/S3), it is possible to specify the path of the object data and metadata directories with the environment variables `S3DATAPATH` and `S3METADATAPATH`. Example:
+
+    mkdir -m 700 $(pwd)/myFavoriteDataPath
+    mkdir -m 700 $(pwd)/myFavoriteMetadataPath
+    export S3DATAPATH="$(pwd)/myFavoriteDataPath"
+    export S3METADATAPATH="$(pwd)/myFavoriteMetadataPath"
+    npm start
+

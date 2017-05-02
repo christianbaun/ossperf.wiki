@@ -13,8 +13,8 @@
 * **Fake S3** on...
   * [[RasPi3 with Debian 8|FakeS3-on-a-Raspberry-Pi-3-with-Raspbian-(Debian-Jessie-8.0)]]
 * **Scality S3** on...
+  * [[RasPi3 with Debian 8|ScalityS3-on-a-Raspberry-Pi-3-with-Raspbian-(Debian-Jessie-8.0)]]
   * [[RasPi3 with Ubuntu 16.04|ScalityS3-on-a-Raspberry-Pi-3-with-Ubuntu-Server-16.04]]
-
 
 ## Performance
 * **Measurements with s3perf** and...
