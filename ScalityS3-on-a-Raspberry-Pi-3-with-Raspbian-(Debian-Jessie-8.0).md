@@ -112,7 +112,7 @@ Install Node.js and `npn` from [here](https://github.com/nodesource/distribution
     $ nodejs --version
     v6.10.2
 
-1 GB of main memory is not enough to run Scality S3. In order to avoid this problem, a Swap partition of at least 1 GB of size or a Swap file is required. These commands create a Swap file with 2 GB of size.
+1 GB of main memory is not enough to run Scality S3. In order to solve this problem, a Swap partition of at least 1 GB of size or a Swap file is required. These commands create a Swap file with 2 GB of size.
 
 
     $ sudo mkdir -p /var/cache/swap
