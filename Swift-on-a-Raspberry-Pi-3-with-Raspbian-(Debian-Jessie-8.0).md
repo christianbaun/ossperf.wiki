@@ -7,7 +7,7 @@ The Raspberry Pi 3 single board computer from the [Raspberry Pi Foundation](http
 
 This installation tutorial explains the installation of a Raspberry Pi 3 device from scratch and the configuration of [Swift](https://github.com/openstack/swift) on your computer. 
 
-Many stepts in this tutorial are taken from the script [Swift on Pi](https://github.com/notmyname/swift_on_pi), which is a bit outdated now (2017), but still very helpful.
+Many stepts in this tutorial are taken from the script [Swift on Pi](https://github.com/notmyname/swift_on_pi), which is a bit outdated now (May 2017), but still very helpful.
 
 ## Fetch and decompress the operating system image
 
@@ -109,7 +109,7 @@ Some of them are not required for the installation of Swift, but just nice to ha
     
     $ sudo pip install mock tox dnspython
 
-## Create a Loopback drive
+## Create a loopback Drive
     
     $ sudo mkdir -p /srv
     $ sudo truncate -s 1GB /srv/swift-disk
@@ -134,7 +134,7 @@ Some of them are not required for the installation of Swift, but just nice to ha
     fi
     
     
-## Create some Folders and specify the user privileges
+## Create some Folders and specify the User Privileges
 
     $     sudo mkdir -p /mnt/sdb1/1
     $     sudo chown -R pi:pi /mnt/sdb1/1
@@ -200,7 +200,7 @@ Some of them are not required for the installation of Swift, but just nice to ha
     
     
     
-## Create some Folders and specify the User privileges
+## Create some Folders and specify the User Privileges
 
     $ sudo mkdir -p /var/log/swift/hourly
     $ sudo chmod -R g+w /var/log/swift
@@ -449,7 +449,7 @@ Some of them are not required for the installation of Swift, but just nice to ha
     EOF
 
 
-## Set the permission to execut the Shell Scripts 
+## Set the Permission to execut the Shell Scripts 
 
     $ chmod +x /home/pi/bin/*
 
@@ -502,4 +502,4 @@ Fetching just the authentication token is possible via:
     
 ## Some important Stuff
 
-The Swift project includes two systems for authentication. [Keystone Auth](https://github.com/openstack/keystone) and TempAuth. Because in this tutorial, no Keystone service is installed, only TempAuth is possible. The user credentials when using TempAuth are specified inside the file `/etc/swift/proxy-server.conf`. Up to now, it was not possible to interact with Swift via [s3cmd](http://s3tools.org) on your computer. 
+The Swift project includes two systems for authentication. [Keystone Auth](https://github.com/openstack/keystone) and TempAuth. Because in this tutorial, no Keystone service is installed, only TempAuth is possible. The user credentials when using TempAuth are specified inside the file `/etc/swift/proxy-server.conf`. Up to now, it was not possible to interact with the Swift service via [s3cmd](http://s3tools.org). See [here](http://stackoverflow.com/questions/43745882/is-it-possible-to-interact-via-s3cmd-with-a-single-node-deployment-of-openstack) for more details.
