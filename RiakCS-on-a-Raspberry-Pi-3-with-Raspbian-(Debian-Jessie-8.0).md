@@ -113,7 +113,7 @@ Install Erlang.
     $ wget http://s3.amazonaws.com/downloads.basho.com/erlang/otp_src_R16B02-basho10.tar.gz
     $ tar xvzf otp_src_R16B02-basho10.tar.gz 
     $ cd OTP_R16B02_basho10/
-    ./otp build autoconf
+    ./otp_build autoconf
     $ ./configure
     $ make
     $ sudo make install

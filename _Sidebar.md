@@ -17,6 +17,9 @@
   * [[RasPi3 with Ubuntu 16.04|ScalityS3-on-a-Raspberry-Pi-3-with-Ubuntu-Server-16.04]]
 * **OpenStack Swift** on...
   * [[RasPi3 with Debian 8|Swift-on-a-Raspberry-Pi-3-with-Raspbian-(Debian-Jessie-8.0)]]
+* **Riak CS** on...
+  * [[RasPi3 with Debian 8|RiakCS-on-a-Raspberry-Pi-3-with-Raspbian-Nr3-(Debian-Jessie-8.0)]]
+
 
 ## Performance
 * **Measurements with s3perf** and...
