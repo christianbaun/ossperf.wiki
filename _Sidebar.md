@@ -18,7 +18,7 @@
 * **OpenStack Swift** on...
   * [[RasPi3 with Debian 8|Swift-on-a-Raspberry-Pi-3-with-Raspbian-(Debian-Jessie-8.0)]]
 * **Riak CS** on...
-  * [[RasPi3 with Debian 8|RiakCS-on-a-Raspberry-Pi-3-with-Raspbian-Nr3-(Debian-Jessie-8.0)]]
+  * [[RasPi3 with Debian 8|RiakCS-on-a-Raspberry-Pi-3-with-Raspbian-(Debian-Jessie-8.0)]]
 
 
 ## Performance

@@ -105,11 +105,14 @@ Some of them are not required for the installation of Riak CS, but just nice to 
     
 
     $ sudo apt-get install -y build-essential autoconf libncurses5-dev openssl \
-    libssl-dev fop xsltproc unixodbc-dev libpam0g-dev oracle-java8-jdk maven
+    libssl-dev fop xsltproc unixodbc-dev libpam0g-dev openjdk-7-jdk oracle-java8-jdk maven
     
-Install Erlang.
+    $ sudo apt-get install -y libxml2-utils libwxbase2.8 libwxgtk2.8-dev libqt4-opengl-dev libpam0g-dev
+    
+    
+## Download and Install Erlang
 
-    $ mkdir ~/src && cd ~/src/
+    $ cd ~
     $ wget http://s3.amazonaws.com/downloads.basho.com/erlang/otp_src_R16B02-basho10.tar.gz
     $ tar xvzf otp_src_R16B02-basho10.tar.gz 
     $ cd OTP_R16B02_basho10/
@@ -124,7 +127,8 @@ Test if Erlang has been installed.
     "R16B02_basho10"
     "armv7l-unknown-linux-gnueabihf"
 
-Install Riak KV
+
+## Download and install Riak KV
 
     $ cd ~/src
     $ git clone https://github.com/basho/riak.git
@@ -135,132 +139,223 @@ Install Riak KV
     $ cd deps/eleveldb/c_src/leveldb
     
     $ git checkout develop
-Previous HEAD position was e6a2939... add (int) cast to fix compile errors on 10 of 16 platforms ... argh.
-Switched to branch 'develop'
-Your branch is up-to-date with 'origin/develop'.
-$ cd ..
+    Previous HEAD position was e6a2939... add (int) cast to fix compile errors on 10 of 16 platforms ... argh.
+    Switched to branch 'develop'
+    Your branch is up-to-date with 'origin/develop'.
+    
+    $ cd ..
+    $ sed -i "221s/71/7/g" eleveldb.cc
+    $ cd ../../../
 
-$ sed -i "221s/71/7/g" eleveldb.cc
-$ cd ../../../
-$ make rel
+To avoid this problem during compilation...
 
+    Compiling /home/pi/src/riak/deps/eleveldb/c_src/eleveldb.cc
+    /home/pi/src/riak/deps/eleveldb/c_src/eleveldb.cc:46:34: fatal error: leveldb_os/expiry_os.h: No such file or directory
+    #include "leveldb_os/expiry_os.h"
+				      ^
+    compilation terminated.
+    ERROR: compile failed while processing /home/pi/src/riak/deps/eleveldb: rebar_abort
+    Makefile:23: recipe for target 'compile' failed
+    make: *** [compile] Error 1
 
-In case the compilation task fails with this error message
+the file `~/riak/deps/eleveldb/c_src/eleveldb.cc` needs to be modified. Replace this line...
 
-
-Compiling /home/pi/src/riak/deps/eleveldb/c_src/eleveldb.cc
-/home/pi/src/riak/deps/eleveldb/c_src/eleveldb.cc:46:34: fatal error: leveldb_os/expiry_os.h: No such file or directory
- #include "leveldb_os/expiry_os.h"
-                                  ^
-compilation terminated.
-ERROR: compile failed while processing /home/pi/src/riak/deps/eleveldb: rebar_abort
-Makefile:23: recipe for target 'compile' failed
-make: *** [compile] Error 1
-
-
-the file eleveldb.cc needs to be modified
-
-joe ~/src/riak/deps/eleveldb/c_src/eleveldb.cc
-
-Replace this line:
-
-#include "leveldb_os/expiry_os.h"
+    #include "leveldb_os/expiry_os.h"
 
 with this line:
 
-#include "util/expiry_os.h"
+    #include "util/expiry_os.h"
 
-cd ~/src/riak/
-$ make rel
+Compile Riak KV.
 
-cd rel/riak/
-$ echo "leveldb.limited_developer_mem = on" >> etc/riak.conf
+    $ cd ~/riak/
+    $ make rel
 
-Now, some entries inside the file riak.conf need to be modified
+Insert this line into the file `riak.conf`.
+    
+    $ echo "leveldb.limited_developer_mem = on" >> ~/riak/rel/riak/etc/riak.conf
 
-$ joe ~/src/riak/rel/riak/etc/riak.conf
+Now, some entries inside the file `~/riak/rel/riak/etc/riak.conf` need to be modified. If it is a multi node installation, these values need to be modified.
 
-nodename = riak@10.0.0.253
-listener.http.internal = 10.0.0.253:8098
-listener.protobuf.internal = 10.0.0.253:8087
+    nodename = riak@<IP:PORT>
+    listener.http.internal = <IP:PORT>
+    listener.protobuf.internal = <IP:PORT>
 
-Start Riak KV
+_In case of a single node deployment, it is not necessary._
+    
+Start Riak KV.
 
-$ bin/riak start
+    $ ~/riak/rel/riak/bin/riak start
 
-$ nmap localhost
-...
-PORT     STATE SERVICE
-22/tcp   open  ssh
-8099/tcp open  unknown
+    $ nmap localhost
+    ...
+    PORT     STATE SERVICE
+    22/tcp   open  ssh
+    8087/tcp open  simplifymedia
+    8099/tcp open  unknown
 
-## Install Stanchion
+## Download and install Stanchion
 
-$ cd ~/src/
-$ wget s3.amazonaws.com/downloads.basho.com/stanchion/2.1/2.1.1/stanchion-2.1.1.tar.gz
-$ tar xvzf stanchion-2.1.1.tar.gz
-$ cd stanchion-2.1.1/
-$ make rel
+    $ cd ~ 
+    $ wget http://downloads.basho.com.s3-website-us-east-1.amazonaws.com/stanchion/2.1/2.1.1/stanchion-2.1.1.tar.gz
+    $ tar zxvf stanchion-2.1.1.tar.gz
+    $ cd stanchion-2.1.1
+    $ make rel
 
-Now, some entries inside the file stanchion.conf need to be modified
+If it is a multi node installation, these values in the file `~/src/stanchion-2.1.1/rel/stanchion/etc/stanchion.conf ` need to be modified. 
 
-$ joe ~/src/stanchion-2.1.1/rel/stanchion/etc/stanchion.conf
+    listener = <IP:PORT>
+    riak_host = <IP:PORT>
+    
+_In case of a single node deployment, it is not necessary._
 
-listener = 10.0.0.253:8080
-riak_host = 10.0.0.253:8087 
+## Download and install Riak CS
 
-## Install Riak CS
+    $ cd ~ 
+    $ wget http://downloads.basho.com.s3-website-us-east-1.amazonaws.com/riak-cs/2.1/2.1.1/riak-cs-2.1.1.tar.gz
+    $ tar zxvf riak-cs-2.1.1.tar.gz
+    $ cd riak-cs-2.1.1
+    $ make rel
+    
+Modify inside the file ~/riak-cs-2.1.1/rel/riak-cs/etc/riak-cs.conf this line
 
-$ cd ~/src/
-wget s3.amazonaws.com/downloads.basho.com/riak-cs/2.1/2.1.1/riak-cs-2.1.1.tar.gz
-tar zxvf riak-cs-2.1.1.tar.gz
-cd riak-cs-2.1.1/
-make rel
+    anonymous_user_creation = off
+
+into this line
+
+    anonymous_user_creation = on
+
+The file `~/riak/rel/riak/etc/advanced.config` requires this content:
+
+    [
+    {riak_kv, [
+		  {add_paths, ["/home/pi/riak-cs-2.1.1/ebin/"]},
+		  {storage_backend, riak_cs_kv_multi_backend},
+		  {multi_backend_prefix_list, [{<<"0b:">>, be_blocks}]},
+		  {multi_backend_default, be_default},
+		  {multi_backend, [
+		      {be_default, riak_kv_eleveldb_backend, [
+			  {total_leveldb_mem_percent, 30},
+			  {data_root, "/home/pi/riak/rel/riak/data/leveldb"}
+		      ]},
+		      {be_blocks, riak_kv_bitcask_backend, [
+			  {data_root, "/home/pi/riak/rel/riak/data/bitcask"}
+		      ]}
+		  ]}
+      ]}
+    ].
+
+Insert a line into this file `riak.conf`.
+
+    $ echo "buckets.default.allow_mult = true" >> ~/riak/rel/riak/etc/riak.conf
+
+## Start the Services
+
+Start Riak KV.
+    
+    $ ~/riak/rel/riak/bin/riak start
+
+    $ nmap localhost
+    ...
+    PORT     STATE SERVICE
+    22/tcp   open  ssh
+    8087/tcp open  simplifymedia
+    8099/tcp open  unknown
+
+Start Stanchion.
+    
+    $ ~/stanchion-2.1.1/rel/stanchion/bin/stanchion start
+
+    $ nmap localhost
+    ...
+    PORT     STATE SERVICE
+    22/tcp   open  ssh
+    8085/tcp open  unknown
+    8087/tcp open  simplifymedia
+    8099/tcp open  unknown
+
+Start Riak CS
+    
+    $ ~/riak-cs-2.1.1/rel/riak-cs/bin/riak-cs start
+
+    $ nmap localhost
+    ...
+    PORT     STATE SERVICE
+    22/tcp   open  ssh
+    8080/tcp open  http-proxy
+    8085/tcp open  unknown
+    8087/tcp open  simplifymedia
+    8099/tcp open  unknown
+
+    $ free -h
+		total       used       free     shared    buffers     cached
+    Mem:          973M       930M        42M       4.3M        75M       669M
+    -/+ buffers/cache:       186M       787M
+    Swap:          99M       2.2M        97M
 
 
-The file advanced.config 
+Create an admin user (this is only possible if `anonymous_user_creation` was set to value `on` inside the file `~/riak-cs-2.1.1/rel/riak-cs/etc/riak-cs.conf` before).
 
-joe ~/src/riak/rel/riak/etc/advanced.config
+    $ curl -H 'Content-Type: application/json' \
+      -XPOST http://localhost:8080/riak-cs/user \
+      --data '{"email":"admin@example.com", "name":"admin"}'
+    {
+    "email":"admin@example.com",
+    "display_name":"admin",
+    "name":"admin",
+    "key_id":"4DFDODR7LO49H-P5TXL0",
+    "key_secret":"ZXxWESPfXz4sQ0VKAXS5wONu4sIt86GZIX1bwA==",
+    "id":"285c5eadfa9157278a415d1c4c0a0391cfe9956bccc5c5d5e2073ab713e98984",
+    "status":"enabled"
+    }
+    
+To access the Riak CS port from another node, modify the value of `listener` inside the file `/home/pi/riak-cs-2.1.1/rel/riak-cs/etc/riak-cs.conf`
 
-requires this content:
+    listener = 10.0.0.253:8080
+    
+Restart Riak CS
 
-[
- {riak_kv, [
-              {add_paths, ["/home/pi/src/riak-cs-2.1.1/ebin/"]},
-              {storage_backend, riak_cs_kv_multi_backend},
-              {multi_backend_prefix_list, [{<<"0b:">>, be_blocks}]},
-              {multi_backend_default, be_default},
-              {multi_backend, [
-                  {be_default, riak_kv_eleveldb_backend, [
-                      {total_leveldb_mem_percent, 30},
-                      {data_root, "/home/pi/src/riak/rel/riak/data/leveldb"}
-                  ]},
-                  {be_blocks, riak_kv_bitcask_backend, [
-                      {data_root, "/home/pi/src/riak/rel/riak/data/bitcask"}
-                  ]}
-              ]}
-  ]}
-].
+    $ ~/riak-cs-2.1.1/rel/riak-cs/bin/riak-cs restart
+    ok
 
-Insert this line:
+## Configure the `~/.s3cfg` file to make `s3cmd` working with Riak CS
 
-into this file:
+Just these lines need to be modified:
 
-buckets.default.allow_mult = true
+    access_key = 4DFDODR7LO49H-P5TXL0
+    host_base = <the_ip_of_your_raspberry>:8080
+    host_bucket = <the_ip_of_your_raspberry>:8080
+    secret_key = ZXxWESPfXz4sQ0VKAXS5wONu4sIt86GZIX1bwA==
+    use_https = False
 
-~/src/riak/rel/riak/etc/riak.conf
+Now s3cmd should work properly with the Riak CS service, if the port of Riak CS is accessible.
+
+    $ nmap 10.0.0.253
+    ...
+    PORT     STATE SERVICE
+    22/tcp   open  ssh
+    8080/tcp open  http-proxy
+    8099/tcp open  unknown
 
 
+    $ s3cmd mb s3://testbucket
+    Bucket 's3://testbucket/' created
+    $ s3cmd ls
+    2017-05-06 06:55  s3://testbucket
+    $ s3cmd put /etc/hostname s3://testbucket
+    upload: '/etc/hostname' -> 's3://testbucket/hostname'  [1 of 1]
+    6 of 6   100% in    0s    10.72 B/s  done
+    $ s3cmd ls s3://testbucket
+    2017-05-06 06:55         6   s3://testbucket/hostname
+    $ s3cmd get s3://testbucket/hostname /tmp/
+    download: 's3://testbucket/hostname' -> '/tmp/hostname'  [1 of 1]
+    6 of 6   100% in    0s   149.99 B/s  done
+    $ s3cmd del s3://testbucket/hostname
+    delete: 's3://testbucket/hostname'
+    $ s3cmd rb s3://testbucket
+    Bucket 's3://testbucket/' removed
 
-$ src/riak/rel/riak/bin/riak start
-pi@raspberrypi:~ $ src/stanchion-2.1.1/ start
-apps/      ebin/      priv/      rel/       src/       
-deps/      include/   rebar      riak_test/ test/      
-pi@raspberrypi:~ $ src/stanchion-2.1.1/rel/stanchion/bin/stanchion start
-pi@raspberrypi:~ $ src/riak-cs-2.1.1/rel start
-rel/          releasenotes/ 
-pi@raspberrypi:~ $ src/riak-cs-2.1.1/rel/riak-cs/bin/riak-cs start
-riak-cs failed to start within 15 seconds,
-see the output of 'riak-cs console' for more information.
-If you want to wait longer, set the environment variable
-WAIT_FOR_ERLANG to the number of seconds to wait.
+    
+## Some important Stuff
+
+Many hints of this tutorial have been taken from the work of Henry Cocos and from [here](http://docs.basho.com/riak/cs/2.1.1/tutorials/fast-track/local-testing-environment/) and [here](http://docs.basho.com/riak/cs/2.1.1/tutorials/fast-track/test-installation/).
