@@ -110,7 +110,7 @@ Some of them are not required for the installation of Riak CS, but just nice to 
     sudo apt-get install -y libxml2-utils libwxbase2.8 libwxgtk2.8-dev libqt4-opengl-dev libpam0g-dev
     
     
-Install Erlang.
+## Download and Install Erlang
 
     $ cd ~
     $ wget http://s3.amazonaws.com/downloads.basho.com/erlang/otp_src_R16B02-basho10.tar.gz
@@ -127,7 +127,8 @@ Test if Erlang has been installed.
     "R16B02_basho10"
     "armv7l-unknown-linux-gnueabihf"
 
-Install Riak KV.
+
+## Download and Install Riak KV
 
     $ cd ~/src
     $ git clone https://github.com/basho/riak.git
@@ -251,6 +252,8 @@ The file `~/riak/rel/riak/etc/advanced.config` requires this content:
 Insert a line into this file `riak.conf`.
 
     $ echo "buckets.default.allow_mult = true" >> ~/riak/rel/riak/etc/riak.conf
+
+## Start the Services
 
 Start Riak KV.
     
