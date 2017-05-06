@@ -107,7 +107,7 @@ Some of them are not required for the installation of Riak CS, but just nice to 
     $ sudo apt-get install -y build-essential autoconf libncurses5-dev openssl \
     libssl-dev fop xsltproc unixodbc-dev libpam0g-dev openjdk-7-jdk oracle-java8-jdk maven
     
-    sudo apt-get install -y libxml2-utils libwxbase2.8 libwxgtk2.8-dev libqt4-opengl-dev libpam0g-dev
+    $ sudo apt-get install -y libxml2-utils libwxbase2.8 libwxgtk2.8-dev libqt4-opengl-dev libpam0g-dev
     
     
 ## Download and Install Erlang
@@ -128,7 +128,7 @@ Test if Erlang has been installed.
     "armv7l-unknown-linux-gnueabihf"
 
 
-## Download and Install Riak KV
+## Download and install Riak KV
 
     $ cd ~/src
     $ git clone https://github.com/basho/riak.git
@@ -158,7 +158,7 @@ To avoid this problem during compilation...
     Makefile:23: recipe for target 'compile' failed
     make: *** [compile] Error 1
 
-the file ~/riak/deps/eleveldb/c_src/eleveldb.cc needs to be modified. Replace this line:
+the file `~/riak/deps/eleveldb/c_src/eleveldb.cc` needs to be modified. Replace this line...
 
     #include "leveldb_os/expiry_os.h"
 
@@ -168,25 +168,21 @@ with this line:
 
 Compile Riak KV.
 
-    cd ~/riak/
+    $ cd ~/riak/
     $ make rel
 
 Insert this line into the file `riak.conf`.
     
     $ echo "leveldb.limited_developer_mem = on" >> ~/riak/rel/riak/etc/riak.conf
 
-Now, some entries inside the file `riak.conf` need to be modified.
-
-    $ joe ~/riak/rel/riak/etc/riak.conf
-
-If it is a multi node installation, these values need to be modified.
-
-_In case of a single node deployment, it is not necessary._
+Now, some entries inside the file `~/riak/rel/riak/etc/riak.conf` need to be modified. If it is a multi node installation, these values need to be modified.
 
     nodename = riak@<IP:PORT>
     listener.http.internal = <IP:PORT>
     listener.protobuf.internal = <IP:PORT>
 
+_In case of a single node deployment, it is not necessary._
+    
 Start Riak KV.
 
     $ ~/riak/rel/riak/bin/riak start
@@ -198,7 +194,7 @@ Start Riak KV.
     8087/tcp open  simplifymedia
     8099/tcp open  unknown
 
-## Download and Install Stanchion
+## Download and install Stanchion
 
     $ cd ~ 
     $ wget http://downloads.basho.com.s3-website-us-east-1.amazonaws.com/stanchion/2.1/2.1.1/stanchion-2.1.1.tar.gz
@@ -208,12 +204,12 @@ Start Riak KV.
 
 If it is a multi node installation, these values in the file `~/src/stanchion-2.1.1/rel/stanchion/etc/stanchion.conf ` need to be modified. 
 
-_In case of a single node deployment, it is not necessary._
-
     listener = <IP:PORT>
     riak_host = <IP:PORT>
+    
+_In case of a single node deployment, it is not necessary._
 
-## Download and Install Riak CS
+## Download and install Riak CS
 
     $ cd ~ 
     $ wget http://downloads.basho.com.s3-website-us-east-1.amazonaws.com/riak-cs/2.1/2.1.1/riak-cs-2.1.1.tar.gz
@@ -298,7 +294,7 @@ Start Riak CS
     Swap:          99M       2.2M        97M
 
 
-Create an admin user (this is only possible if anonymous_user_creation was set to value on in inside the file `~/riak-cs-2.1.1/rel/riak-cs/etc/riak-cs.conf` before).
+Create an admin user (this is only possible if `anonymous_user_creation` was set to value `on` inside the file `~/riak-cs-2.1.1/rel/riak-cs/etc/riak-cs.conf` before).
 
     $ curl -H 'Content-Type: application/json' \
       -XPOST http://localhost:8080/riak-cs/user \
@@ -313,11 +309,11 @@ Create an admin user (this is only possible if anonymous_user_creation was set t
     "status":"enabled"
     }
     
-To access the Riak CS port from another node, modify the value of listener inside the file `/home/pi/riak-cs-2.1.1/rel/riak-cs/etc/riak-cs.conf`
+To access the Riak CS port from another node, modify the value of `listener` inside the file `/home/pi/riak-cs-2.1.1/rel/riak-cs/etc/riak-cs.conf`
 
     listener = 10.0.0.253:8080
     
-Start Riak CS
+Restart Riak CS
 
     $ ~/riak-cs-2.1.1/rel/riak-cs/bin/riak-cs restart
     ok
@@ -332,7 +328,7 @@ Just these lines need to be modified:
     secret_key = ZXxWESPfXz4sQ0VKAXS5wONu4sIt86GZIX1bwA==
     use_https = False
 
-Now s3cmd should work properly with the Riak CS service if the port of Riak CS is accessible
+Now s3cmd should work properly with the Riak CS service, if the port of Riak CS is accessible.
 
     $ nmap 10.0.0.253
     ...
