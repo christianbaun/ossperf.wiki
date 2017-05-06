@@ -357,3 +357,5 @@ Now s3cmd should work properly with the Riak CS service, if the port of Riak CS 
 
     
 ## Some important Stuff
+
+Many hints of this tutorial have been taken from the work of Henry Cocos and from [here](http://docs.basho.com/riak/cs/2.1.1/tutorials/fast-track/local-testing-environment/) and [here](http://docs.basho.com/riak/cs/2.1.1/tutorials/fast-track/test-installation/).
