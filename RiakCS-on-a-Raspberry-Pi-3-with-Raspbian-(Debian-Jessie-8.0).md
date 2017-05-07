@@ -177,9 +177,9 @@ Insert this line into the file `riak.conf`.
 
 Now, some entries inside the file `~/riak/rel/riak/etc/riak.conf` need to be modified. If it is a multi node installation, these values need to be modified.
 
-    nodename = riak@<IP:PORT>
-    listener.http.internal = <IP:PORT>
-    listener.protobuf.internal = <IP:PORT>
+    nodename = riak@127.0.0.1
+    listener.http.internal = 127.0.0.1:8098
+    listener.protobuf.internal = 127.0.0.1:8087
 
 _In case of a single node deployment, it is not necessary._
     
@@ -202,10 +202,10 @@ Start Riak KV.
     $ cd stanchion-2.1.1
     $ make rel
 
-If it is a multi node installation, these values in the file `~/src/stanchion-2.1.1/rel/stanchion/etc/stanchion.conf ` need to be modified. 
+If it is a multi node installation, these values in the file `~/stanchion-2.1.1/rel/stanchion/etc/stanchion.conf ` need to be modified. 
 
-    listener = <IP:PORT>
-    riak_host = <IP:PORT>
+    listener = 127.0.0.1:8085
+    riak_host = 127.0.0.1:8087
     
 _In case of a single node deployment, it is not necessary._
 
@@ -217,13 +217,19 @@ _In case of a single node deployment, it is not necessary._
     $ cd riak-cs-2.1.1
     $ make rel
     
-Modify inside the file ~/riak-cs-2.1.1/rel/riak-cs/etc/riak-cs.conf this line
+Modify inside the file `~/riak-cs-2.1.1/rel/riak-cs/etc/riak-cs.conf` this line
 
     anonymous_user_creation = off
 
 into this line
 
     anonymous_user_creation = on
+    
+and check if these values are correct:
+
+    riak_host = 127.0.0.1:8087
+    stanchion_host = 127.0.0.1:8085
+    nodename = riak-cs@127.0.0.1
 
 The file `~/riak/rel/riak/etc/advanced.config` requires this content:
 
