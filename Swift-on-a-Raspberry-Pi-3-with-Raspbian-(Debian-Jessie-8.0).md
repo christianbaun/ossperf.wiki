@@ -429,7 +429,7 @@ Some of them are not required for the installation of Swift, but just nice to ha
     sudo chown -R pi:pi /mnt/sdb1/*
     sudo rm -rf /var/log/swift
     sudo mkdir -p /var/log/swift/hourly
-    sudo mkdir /var/cache/swift
+    sudo mkdir -p /var/cache/swift
     sudo chown -R pi:pi /var/cache/swift
     find /var/cache/swift* -type f -name *.recon -exec rm -f {} \;
     sudo service rsyslog restart
@@ -457,9 +457,15 @@ Some of them are not required for the installation of Swift, but just nice to ha
 
     $ resetswift
     $ remakerings
+    
+ 
+$ mkdir -p /home/pi/egg_directory
+$ export PYTHON_EGG_CACHE=~/egg_directory
+
+ 
     $ startmain
     
-## Test the Service
+## Test the Service with Curl
 
     $ curl -i -H "X-Auth-User: test:tester" -H "X-Auth-Key: testing" http://10.0.0.253:8080/auth/v1.0/
     HTTP/1.1 200 OK
@@ -473,6 +479,7 @@ Some of them are not required for the installation of Swift, but just nice to ha
     X-Openstack-Request-Id: tx07dadfffd08b4a30a32d8-005908ac2d
     Date: Tue, 02 May 2017 15:56:29 GMT
 
+## Test the Service with the Swift Client
 
     $ swift stat -v -A http://10.0.0.253:8080/auth/v1.0 -U test:tester -K testing
 		StorageURL: http://10.0.0.253:8080/v1/AUTH_test
@@ -499,7 +506,33 @@ Fetching just the authentication token is possible via:
     $ curl -i -H "X-Auth-User: test:tester" -H "X-Auth-Key: testing" http://10.0.0.253:8080/auth/v1.0/ 2>&1 | grep X-Auth-Token: | awk '{ print $2 }'
     AUTH_tk2bbce2a765914e06b06708a7c1b0b308
 
+It is possible to set the environment variables `ST_AUTH`, `ST_USER` and `ST_KEY` to simplify using the Swift client. 
     
+    $ export ST_AUTH=http://<IP_or_URL>/auth/v1.0
+    $ export ST_USER=<username>
+    $ export ST_KEY=<password>
+    
+In this case...
+
+    $ export ST_AUTH=http://10.0.0.253:8080/auth/v1.0
+    $ export ST_USER=test:tester
+    $ export ST_KEY=testing
+    $ swift stat
+                   Account: AUTH_test
+                Containers: 0
+                   Objects: 0
+                     Bytes: 0
+           X-Put-Timestamp: 1494320571.75229
+                Connection: keep-alive
+               X-Timestamp: 1494320571.75229
+                X-Trans-Id: tx4594e2574ffb4068910c8-00591185bb
+              Content-Type: text/plain; charset=utf-8
+    X-Openstack-Request-Id: tx4594e2574ffb4068910c8-00591185bb
+
+
+
 ## Some important Stuff
 
-The Swift project includes two systems for authentication. [Keystone Auth](https://github.com/openstack/keystone) and TempAuth. Because in this tutorial, no Keystone service is installed, only TempAuth is possible. The user credentials when using TempAuth are specified inside the file `/etc/swift/proxy-server.conf`. Up to now, it was not possible to interact with the Swift service via [s3cmd](http://s3tools.org). See [here](http://stackoverflow.com/questions/43745882/is-it-possible-to-interact-via-s3cmd-with-a-single-node-deployment-of-openstack) for more details.
+The Swift project includes two systems for authentication. [Keystone Auth](https://github.com/openstack/keystone) and TempAuth. Because in this tutorial, no Keystone service is installed, only TempAuth is possible. The user credentials when using TempAuth are specified inside the file `/etc/swift/proxy-server.conf`. 
+
+Up to now, it was not possible to interact with the Swift service via [s3cmd](http://s3tools.org) because the API Swift implements is different to the S3 API. For interaction on command line, the [Python client](https://github.com/openstack/python-swiftclient) for the Swift API is a working solution. If the S3-API is mandatory, a middleware like [swift3](https://github.com/openstack/swift3) needs to be deployed.
