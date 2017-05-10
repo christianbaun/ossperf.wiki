@@ -458,10 +458,8 @@ Some of them are not required for the installation of Swift, but just nice to ha
     $ resetswift
     $ remakerings
     
- 
-$ mkdir -p /home/pi/egg_directory
-$ export PYTHON_EGG_CACHE=~/egg_directory
-
+    $ mkdir -p ~/egg_directory
+    $ export PYTHON_EGG_CACHE=~/egg_directory
  
     $ startmain
     
