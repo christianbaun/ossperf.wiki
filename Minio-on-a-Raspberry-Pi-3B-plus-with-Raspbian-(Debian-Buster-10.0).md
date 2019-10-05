@@ -269,3 +269,6 @@ Inside this file, it is among others specified...
 
 If the port number is not specified with option `--address ":<number>"`, the default port number of Minio (`9000`) will be used. 
 
+If you want to start Minio automatically after each reboot, just execute `sudo crontab -e` and insert this line into the crontab:
+
+    @reboot /home/pi/go/bin/minio server /home/pi/minio-data/
