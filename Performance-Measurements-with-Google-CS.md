@@ -1,6 +1,6 @@
 # Some performance results
 
-Tested from Germany on March 30th from a Lenovo X240 Thinkpad. Internet connection was ADSL wie 16 MBps downstream and 1 MBps upstream. The services (buckets) tested were located in the US.
+Tested from Germany on March 30th 2017 from a Lenovo X240 Thinkpad. Internet connection was ADSL with 16 MBps downstream and 1 MBps upstream. The services (buckets) tested were located in the US.
 
 ## Google Cloud Storage service
 

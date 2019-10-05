@@ -1,4 +1,4 @@
-# Welcome to the s3perf wiki
+# Welcome to the ossperf wiki
 
 [s3perf](https://github.com/christianbaun/s3perf) is a lightweight command line tool for analyzing the performance and data integrity of storage services which implement the S3 API or the alternatively the Swift API. The tool creates a user defined number of files with random content and of a specified size inside a local directory. The tool creates a bucket, uploads and downloads the files and afterwards removes the bucket. The time, required to carry out theses S3/Swift-related tasks is measured and printed out on command line. 
 
