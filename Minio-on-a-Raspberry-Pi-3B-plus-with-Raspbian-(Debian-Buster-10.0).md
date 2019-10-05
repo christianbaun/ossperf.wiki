@@ -217,7 +217,8 @@ Start Minio.
     JavaScript: https://docs.min.io/docs/javascript-client-quickstart-guide
     .NET:       https://docs.min.io/docs/dotnet-client-quickstart-guide
 
-    
+
+Minio provides a handy web user interface.
 
 ![Minio on the Raspberry Pi 3 Model B+ single board computer](images/Minio_WebUI_Raspbian_Buster_2019_10_05.png)
     
