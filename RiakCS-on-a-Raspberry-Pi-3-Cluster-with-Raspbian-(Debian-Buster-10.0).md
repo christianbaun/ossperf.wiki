@@ -533,7 +533,9 @@ Now s3cmd should work properly with the Riak CS service, if the port of Riak CS 
 
 ## Create a Multi-Node-Deployment
 
-After we created a working single-node scenario, depolying a multi-node scenario is the next logical step. This section explains the required steps for each additional node. In this tutorial, we deploying a 4-node Riak CS cluster.    
+After we created a working single-node scenario, depolying a multi-node scenario is the next logical step. This section explains the required steps for each additional node. In this tutorial, we deploying a 4-node Riak CS cluster. 
+
+The Riak data storage system and Riak CS must be deployed on each node. The Stanchion component must be deployed on a single node inside the cluster to keep user IDs and bucket names unique inside the cluster.
     
 
 ![4-Node Cluster of Raspberry Pi 3 single board computers](https://github.com/christianbaun/ossperf/wiki/images/RP3plus_RiakCS_1.jpg)
