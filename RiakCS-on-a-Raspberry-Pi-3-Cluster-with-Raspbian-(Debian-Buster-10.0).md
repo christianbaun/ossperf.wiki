@@ -706,12 +706,12 @@ Many hints of this tutorial have been taken from the work of Henry Cocos and fro
 * [http://docs.basho.com/riak/cs/2.1.1/tutorials/fast-track/test-installation/](http://docs.basho.com/riak/cs/2.1.1/tutorials/fast-track/test-installation/).
 * [https://www.howtoforge.com/tutorial/how-to-setup-riak-kv-cluster-on-ubuntu-1804/](https://www.howtoforge.com/tutorial/how-to-setup-riak-kv-cluster-on-ubuntu-1804/)
 
-If Riak has been started, it is possible to check if its running via the command `riak ping`.
+If Riak KV has been started, it is possible to check if its running via the command `riak ping`.
 
     $  ~/riak/rel/riak/bin/riak ping
     pong
     
-The Riak configurations can be checked with:
+The Riak KV configurations can be checked with:
 
 
     $ riak chkconfig
@@ -719,7 +719,7 @@ The Riak configurations can be checked with:
     config is OK
     -config /home/pi/riak-riak-2.9.2/rel/riak/data/generated.configs/app.2020.06.13.16.55.46.config -args_file /home/pi/riak-riak-2.9.2/rel/riak/data/generated.configs/vm.2020.06.13.16.55.46.args -vm_args /home/pi/riak-riak-2.9.2/rel/riak/data/generated.configs/vm.2020.06.13.16.55.46.args
     
-If Riak is running, it is possible to check if its able to read and write data via the command `riak-admin test`.
+If Riak KV is running, it is possible to check if its able to read and write data via the command `riak-admin test`.
 
     $ ~/riak/rel/riak/bin/riak-admin test
     Successfully completed 1 read/write cycle to 'riak@127.0.0.1'
@@ -729,6 +729,6 @@ The logfiles are here:
 
     ~/riak/rel/riak/log/
 
-The Riak ring is here:
+The Riak KV ring is here:
 
     ~/riak/rel/riak/data/
