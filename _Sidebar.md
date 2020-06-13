@@ -19,7 +19,7 @@
 * **OpenStack Swift** on...
   * [[RasPi3 with Debian 8|Swift-on-a-Raspberry-Pi-3-with-Raspbian-(Debian-Jessie-8.0)]]
 * **Riak CS** on...
-  * [[RiakCS-on-a-Raspberry-Pi-3-Cluster-with-Raspbian-(Debian-Buster-10.0)]]
+  * [[RasPi3B+ with Debian 10|RiakCS-on-a-Raspberry-Pi-3-Cluster-with-Raspbian-(Debian-Buster-10.0)]]
   * [[RasPi3 with Debian 8|RiakCS-on-a-Raspberry-Pi-3-with-Raspbian-(Debian-Jessie-8.0)]]
 
 
