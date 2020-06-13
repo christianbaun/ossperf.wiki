@@ -232,12 +232,12 @@ Test if Erlang has been installed.
     Erlang R16B02_basho10 (erts-5.10.3) [source] [smp:4:4] [async-threads:10] [hipe] [kernel-poll:false] [frame-pointer]
 
     
-## Download and install Riak KV
+## Download and install Riak 
 
 According to [this](https://docs.riak.com/riak/cs/latest/cookbooks/version-compatibility/index.html) information, the latest version of Riak CS is still 2.1.0 (from 2015/2016) and it requires Riak 2.1.1 and Stanchion 2.1.0.
 
 
-Compatibility: Riak CS 2.1.2 and Stanchion 2.1.2 have been successfully tested with Riak KV 2.1.3, 2.1.4, 2.2.3, 2.2.6 and 2.9.0 (release candidate). Please see the Release Notes for Riak CS for upgrade information at https://github.com/basho/riak_cs/blob/2.1.2/RELEASE-NOTES.md.
+Compatibility: Riak CS 2.1.2 and Stanchion 2.1.2 have been successfully tested with Riak 2.1.3, 2.1.4, 2.2.3, 2.2.6 and 2.9.0 (release candidate). Please see the Release Notes for Riak CS for upgrade information at https://github.com/basho/riak_cs/blob/2.1.2/RELEASE-NOTES.md.
 
 http://riak-users.197444.n3.nabble.com/Riak-CS-2-1-2-and-Stanchion-2-1-2-Release-td4035591.html
 
@@ -267,7 +267,7 @@ Increase the time, Riak waris for Erlang
     $ echo 'export WAIT_FOR_ERLANG=30' >> ~/.bashrc
     $ bash
     
-Start Riak KV.
+Start Riak.
 
     $ ~/riak/rel/riak/bin/riak start
 
@@ -283,7 +283,7 @@ Add the riak binary folder to the search path.
     $ echo 'export PATH=$PATH:/home/pi/riak/rel/riak/bin/' >> ~/.bashrc
     $ bash
 
-Test the search path and test Riak KV.
+Test the search path and test Riak.
     
     $ riak ping localhost
     pong
@@ -706,12 +706,20 @@ Many hints of this tutorial have been taken from the work of Henry Cocos and fro
 * [http://docs.basho.com/riak/cs/2.1.1/tutorials/fast-track/test-installation/](http://docs.basho.com/riak/cs/2.1.1/tutorials/fast-track/test-installation/).
 * [https://www.howtoforge.com/tutorial/how-to-setup-riak-kv-cluster-on-ubuntu-1804/](https://www.howtoforge.com/tutorial/how-to-setup-riak-kv-cluster-on-ubuntu-1804/)
 
-If Riak KV has been started, it is possible to check if its running via the command `riak ping`.
+If Riak has been started, it is possible to check if its running via the command `riak ping`.
 
     $  ~/riak/rel/riak/bin/riak ping
     pong
     
-If Riak KV is running, it is possible to check if its able to read and write data via the command `riak-admin test`.
+The Riak configurations can be checked with:
+
+
+    $ riak chkconfig
+    
+    config is OK
+    -config /home/pi/riak-riak-2.9.2/rel/riak/data/generated.configs/app.2020.06.13.16.55.46.config -args_file /home/pi/riak-riak-2.9.2/rel/riak/data/generated.configs/vm.2020.06.13.16.55.46.args -vm_args /home/pi/riak-riak-2.9.2/rel/riak/data/generated.configs/vm.2020.06.13.16.55.46.args
+    
+If Riak is running, it is possible to check if its able to read and write data via the command `riak-admin test`.
 
     $ ~/riak/rel/riak/bin/riak-admin test
     Successfully completed 1 read/write cycle to 'riak@127.0.0.1'
