@@ -7,7 +7,7 @@ The Raspberry Pi 3 single board computer from the [Raspberry Pi Foundation](http
 
 This installation tutorial explains the installation of a Raspberry Pi 3 device from scratch and the configuration of [s3cmd](http://s3tools.org) on your computer. 
 
-_This implies that you have already an installation of `s3cmd` on the system you want to use for the interaction with [Riak CS](link)._
+_This implies that you have already an installation of `s3cmd` on the system you want to use for the interaction with [Riak CS](https://github.com/basho/riak_cs)._
 
 ## Fetch and decompress the operating system image
 
@@ -366,12 +366,12 @@ Now s3cmd should work properly with the Riak CS service, if the port of Riak CS 
 
 Many hints of this tutorial have been taken from the work of Henry Cocos and from [here](http://docs.basho.com/riak/cs/2.1.1/tutorials/fast-track/local-testing-environment/) and [here](http://docs.basho.com/riak/cs/2.1.1/tutorials/fast-track/test-installation/).
 
-One Riak KV has been started, it is possible to check if its running via the command `riak ping`.
+If Riak KV has been started, it is possible to check if its running via the command `riak ping`.
 
     $  ~/riak/rel/riak/bin/riak ping
     pong
     
-One Riak KV is running, it is possible to check if its able to read and write data via the command `riak-admin test`.
+If Riak KV is running, it is possible to check if its able to read and write data via the command `riak-admin test`.
 
     $ ~/riak/rel/riak/bin/riak-admin test
     Successfully completed 1 read/write cycle to 'riak@127.0.0.1'

@@ -29,7 +29,7 @@ Check which one is the correct device! If you use an internal card reader, it is
 
 Default login of this image is `pi/raspberry`. To become user root, execute `sudo su`.
 
-Older Raspian versions started the SSH server by default. Because of security reasons (as explained [here](https://www.raspberrypi.org/blog/a-security-update-for-raspbian-pixel/)), all Raspbian versions since version 2016-11-25 (see the [release notes](http://downloads.raspberrypi.org/raspbian/release_notes.txt)) have the SSH server disabled by default. To get the SSH server automatically activated during boot time, create a file `ssh` with any content (or just an empty file) inside the boot partition (it is the first partition) of the micro SD card.
+Older Raspbian versions started the SSH server by default. Because of security reasons (as explained [here](https://www.raspberrypi.org/blog/a-security-update-for-raspbian-pixel/)), all Raspbian versions since version 2016-11-25 (see the [release notes](http://downloads.raspberrypi.org/raspbian/release_notes.txt)) have the SSH server disabled by default. To get the SSH server automatically activated during boot time, create a file `ssh` with any content (or just an empty file) inside the boot partition (it is the first partition) of the micro SD card.
 
     $ lsblk | grep mm
     mmcblk0     179:0    0  29,8G  0 disk 
@@ -82,7 +82,7 @@ After you logged into the single boad computer with SSH, you can now configure t
 
 _This is not required for running Minio, but the Raspberry Pi 3 has just 1 GB of main memory which is not much at all and there is no need to waste 48 MB._
 
-A part of the main memory (just 1 GB) is assigned to the GPU. A pure server does not need a GPU at all. The share can me specified via the `raspi-config` tool. The minimum value is 16 MB, which is more useful compared with the dafault value (64 MB).
+A part of the main memory (just 1 GB) is assigned to the GPU. A pure server does not need a GPU at all. The share can me specified via the `raspi-config` tool. The minimum value is 16 MB, which is more useful compared with the default value (64 MB).
 
 ![Specify the memory split with raspi-config](images/Raspbian_Buster_memory_split1.png)
 ![Specify the memory split with raspi-config](images/Raspbian_Buster_memory_split2.png)
