@@ -5,7 +5,7 @@
   * [[Odroid U3 with Ubuntu 16.04|Nimbus-Cumulus-on-an-Odroid-U3-with-Ubuntu-16.04-LTS]]
   * [[RasPi3 with Debian 8|Nimbus-Cumulus-on-a-Raspberry-Pi-3-with-Raspbian-(Debian-Jessie-8.0)]]
 * **Minio** on...
-  * [[RasPi3B+ with Debian 10|Minio-on-a-Raspberry-Pi-3B-plus-with-Raspbian-(Debian-Buster-10.0).md]]
+  * [[RasPi3B+ with Debian 10|Minio-on-a-Raspberry-Pi-3B-plus-with-Raspbian-(Debian-Buster-10.0)]]
   * [[RasPi3 with Debian 8|Minio-on-a-Raspberry-Pi-3-with-Raspbian-(Debian-Jessie-8.0)]]
 * **S3ninja** on...
   * [[RasPi3 with Debian 8|S3ninja-on-a-Raspberry-Pi-3-with-Raspbian-(Debian-Jessie-8.0)]]
